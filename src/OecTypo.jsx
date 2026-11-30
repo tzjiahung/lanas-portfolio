@@ -90,39 +90,14 @@ function Problem() {
           The typography hierarchy wasn't clear enough
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
-          The OEC design team had chosen Roboto as the system font, but it was missing some weights, such
-          as 200, 600, and 800. As the system grew and more features were added to the platform, we noticed
-          this was affecting how designers chose font sizes and weights.
+          As the system grew and more features were added to the platform, our system font, Roboto, started
+          to affect how designers chose font sizes and weights, since it was missing weights such as 200,
+          600, and 800. They struggled to find the right combination for new components, such as
+          pagination, section titles, text groups or table items.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
-          Designers struggled to pick the right combination of font size and weight for new components,
-          such as pagination, text groups, and table items. As a result, the existing hierarchy became
-          messier.
-        </p>
-        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
-          Around the same time, Google released a new typeface, Roboto Flex. We had to decide whether to
-          switch to it or explore other typefaces, and we weren't sure which approach would work better for
-          visual hierarchy and readability.
-        </p>
-        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 24, maxWidth: 'none' }}>
-          The existing typography confused users, slowed designers down, and made the product look less polished.
-        </p>
-        <ol className="snma-goal-list" style={{ marginBottom: 0 }}>
-          <li>
-            <h4>Page titles and section titles looked alike</h4>
-            <p>The size difference was too small, so users couldn't tell a page title from a section title while scanning.</p>
-          </li>
-          <li>
-            <h4>Labels blended into content</h4>
-            <p>Field labels and their values looked the same, which made dense forms and tables hard to read.</p>
-          </li>
-          <li>
-            <h4>No rules for picking a font size</h4>
-            <p>Designers chose type case by case, so every new feature added more inconsistency.</p>
-          </li>
-        </ol>
-        <p className="snma-section-intro" style={{ marginTop: 24, marginBottom: 0, maxWidth: 'none' }}>
-          As a B2B platform, <b>finding information quickly should be our top priority</b>, so we decided
+          The existing hierarchy became messier. But as a B2B platform, <b>finding information
+          quickly should be our top priority</b>, so we decided
           to tackle this problem.
         </p>
         <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
@@ -146,6 +121,8 @@ function MyRole() {
           spacing to improve visual hierarchy, readability, and consistency across the whole portal, and
           for writing a typography usage guideline for the design team.
         </p>
+        {/* The account page morphing from the old type system (Roboto) to the new one (IBM Plex Sans) */}
+        <video src="/oec-typo/type-morph.mp4" poster="/oec-typo/type-morph.jpg" width={1920} height={600} autoPlay loop muted playsInline aria-label="The title and Account Information section of the OEC account detail page morphing from the old Roboto type system to the new IBM Plex Sans one: titles and labels get smaller, labels get lighter, and spacing tightens" style={{ width: '100%', height: 'auto', marginTop: 40, borderRadius: 'var(--snma-radius)', display: 'block' }} />
       </div>
     </section>
   )
@@ -162,6 +139,11 @@ function Design() {
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           To stay in line with industry standards for data-dense B2B products, I referenced Jira's and
           Flexport's type systems before defining our own.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          Meanwhile, Google had just released a new typeface, Roboto Flex. We had to decide whether to
+          switch to it or explore other typefaces, and we weren't sure which approach would work better for
+          visual hierarchy and readability.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
           The biggest change was doubling the space between the page title and the section title,
