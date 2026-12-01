@@ -9,6 +9,7 @@ const SECTIONS = [
   // Design groups the section below it.
   { id: 'design',     label: 'Design'     },
   { id: 'audit',      label: 'System Audit', sub: true },
+  { id: 'references', label: 'References', sub: true },
   { id: 'guidelines', label: 'Font Guidelines', sub: true },
   { id: 'impact',     label: 'Impact'     },
   { id: 'reflection', label: 'Reflection' },
@@ -187,6 +188,58 @@ function Audit() {
   )
 }
 
+function References() {
+  return (
+    <section id="references" className="snma-section" style={{ paddingTop: 72, paddingBottom: 0 }}>
+      <div className="snma-wrap">
+        <span className="snma-section-label">References</span>
+        <h2 className="snma-section-title">
+          Getting inspiration from well established typography systems
+        </h2>
+        <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
+          To stay in line with industry standards for data-dense B2B products and developer tools, I
+          referenced typography system from Salesforce, Github and Material Design before defining our own.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          Github has public typography documentations on their Primer design system, however, they don’t
+          have tokens attached in the documentation, so I opened Inspect tool to check the codes to have a
+          deeper understanding and match them with the documentation.
+        </p>
+        <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
+          <img src="/oec-typo/references.png" width={2230} height={1516} alt="Typography references side by side: Salesforce's font scale and font weights, GitHub Primer's type styles matched with their CSS tokens from the Inspect tool, and Material Design's headline, title and label styles" loading="lazy" style={framedImg} />
+        </div>
+        <p className="snma-section-intro" style={{ marginTop: 40, marginBottom: 0, maxWidth: 'none' }}>
+          I also referenced the most related logistics product, Flexport. However, their Latitude design
+          system was unpublished, so I could only reference from screenshots.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          Our team loved how the page title “Guangzhou, China to Chicago...” and section titles “Priority
+          level” “Services” are clearly differentiated. As well as how the labels are differentiated from
+          the content.
+        </p>
+        <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
+          <img src="/oec-typo/references-flexport.png" width={1606} height={826} alt="Flexport's shipment detail page: the page title Guangzhou, China to Chicago, IL stands clearly above section titles like Priority level and Services, and small grey labels sit apart from their values" loading="lazy" style={framedImg} />
+        </div>
+        <p className="snma-section-intro" style={{ marginTop: 40, marginBottom: 0, maxWidth: 'none' }}>
+          Meanwhile, Google had just released a new typeface, Roboto Flex, that includes the font weights
+          Roboto was missing. At this point, we had to decide whether to switch from Roboto to Roboto Flex or
+          take this opportunity to explore other typefaces, such as B2B styled IBM Plex Sans.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          We want to be sure which approach would work better for visual hierarchy and readability.
+        </p>
+        {/* Columns sized by each image's aspect ratio, so both come out the same height */}
+        <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.8306fr 0.3601fr', gap: 16, alignItems: 'start' }}>
+            <img src="/oec-typo/roboto-flex.png" width={2940} height={1606} alt="Google Fonts page for Roboto Flex, the new variable version of Roboto" loading="lazy" style={framedImg} />
+            <img src="/oec-typo/roboto-flex-weights.png" width={314} height={872} alt="Roboto Flex font weights from Thin 100 to Black 900" loading="lazy" style={framedImg} />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Guidelines() {
   return (
     <section id="guidelines" className="snma-section" style={{ paddingTop: 72 }}>
@@ -291,6 +344,7 @@ export default function OecTypo() {
       <MyRole />
       <Design />
       <Audit />
+      <References />
       <Guidelines />
       <Impact />
       <Takeaways />
