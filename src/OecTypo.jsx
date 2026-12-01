@@ -8,6 +8,7 @@ const SECTIONS = [
   { id: 'role',       label: 'My Role',   sub: true },
   // Design groups the section below it.
   { id: 'design',     label: 'Design'     },
+  { id: 'audit',      label: 'System Audit', sub: true },
   { id: 'guidelines', label: 'Font Guidelines', sub: true },
   { id: 'impact',     label: 'Impact'     },
   { id: 'reflection', label: 'Reflection' },
@@ -158,6 +159,34 @@ function Design() {
   )
 }
 
+function Audit() {
+  return (
+    <section id="audit" className="snma-section" style={{ paddingTop: 72, paddingBottom: 0 }}>
+      <div className="snma-wrap">
+        <span className="snma-section-label">System Audit</span>
+        <h2 className="snma-section-title">
+          Auditing based on a combination of font size, line height and font weight.
+        </h2>
+        <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
+          Instead of looking at the designs directly, I take a step back to look at the font size / line
+          height / font weight token values, trying to identify the issues from the value themselves.
+        </p>
+        <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
+          <img src="/oec-typo/audit-tokens.png" width={2378} height={1402} alt="The old type tokens as size / line height / weight, annotated with two issues: styles with the same font size but different line heights and font weights, and different font weight patterns within the same style" loading="lazy" style={framedImg} />
+        </div>
+        <p className="snma-section-intro" style={{ marginTop: 40, marginBottom: 0, maxWidth: 'none' }}>
+          Also audited the typography usages across the portal. Headline type is only used in Announcement
+          detail pages, Title type is used as page headings, Label type is used as captions or textgroup
+          labels, and Body type is used in any body content.
+        </p>
+        <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
+          <img src="/oec-typo/audit-usage.png" width={1272} height={1420} alt="The old type tokens mapped to where they're used: Headline for announcement headings, Title for page headings, Label for captions and labels, Body for page body" loading="lazy" style={{ ...framedImg, width: '53%', margin: '0 auto' }} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Guidelines() {
   return (
     <section id="guidelines" className="snma-section" style={{ paddingTop: 72 }}>
@@ -261,6 +290,7 @@ export default function OecTypo() {
       <Problem />
       <MyRole />
       <Design />
+      <Audit />
       <Guidelines />
       <Impact />
       <Takeaways />
