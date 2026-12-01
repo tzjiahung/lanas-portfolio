@@ -52,13 +52,30 @@ function Overview() {
       <div className="snma-wrap">
         <span className="snma-section-label">Overview</span>
         <h2 className="snma-section-title">
-          A B2B portal where hierarchy is everything
+          OEC Group is a global logistics company with a real-time tracking portal
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
-          The <b>OEC Portal</b> is a B2B product that lets customers track shipment status and talk with
-          OEC's customer service team. In a data-dense enterprise interface, <b>finding information quickly
-          is the top priority</b>, which makes a clear typographic hierarchy critical.
+          <b>OEC Group</b> is a leading NVOCC freight forwarding company with cargo volume consistently
+          ranking <b>top 2 for Trans-Pacific Trade</b>. Our organization provides freight transportation,
+          logistics, and information services to over <b>50,000 customers</b> across North America,
+          Europe, Asia, South America, Australia, and the Middle East.
         </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          The main product is the B2B tracking portal that allows customers and account managers to track
+          their bookings, shipments, and billing. It has around <b>1.9k monthly active users</b>.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          Through the portal, OEC admins can switch to the admin view to manage accounts, publish announcements, and
+          update customer and company details. The admin view uses a darker blue color scheme and
+          less rounded corners.
+        </p>
+        {/* Same office map as the OEC Compliance Overview, beside the admin view walkthrough */}
+        <div className="oec-overview-media">
+          {/* Zooms through each office; a looping video, since as a GIF the grain made it 48 MB */}
+          <video src="/oec-fin/offices-map.mp4" poster="/oec-fin/offices-map.jpg" width={1280} height={720} autoPlay loop muted playsInline aria-label="World map of OEC Group offices, zooming in on Seattle, New York, Mexico City, Shanghai, Taipei, Shenzhen and Singapore" />
+          {/* Customer dashboard, avatar menu, Admin Console list, then an account's detail page */}
+          <video src="/oec-typo/admin-flow.mp4" poster="/oec-typo/admin-flow.jpg" width={1920} height={1080} autoPlay loop muted playsInline aria-label="The OEC customer dashboard; the avatar menu opens and Admin Console is chosen, the Customer Account list fills in row by row, and the first account opens its Account Detail page" />
+        </div>
       </div>
     </section>
   )
@@ -70,25 +87,19 @@ function Problem() {
       <div className="snma-wrap">
         <span className="snma-section-label">Problem</span>
         <h2 className="snma-section-title">
-          The type hierarchy wasn't clear enough
+          The typography hierarchy wasn't clear enough
         </h2>
-        <p className="snma-section-intro" style={{ marginBottom: 24, maxWidth: 'none' }}>
-          The existing typography confused users, slowed designers down, and made the product look less polished.
+        <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
+          As the system grew and more features were added to the platform, our system font, Roboto, started
+          to affect how designers chose font sizes and weights, since it was missing weights such as 200,
+          600, and 800. They struggled to find the right combination for new components, such as
+          pagination, section titles, text groups or table items.
         </p>
-        <ol className="snma-goal-list" style={{ marginBottom: 0 }}>
-          <li>
-            <h4>Page titles and section titles looked alike</h4>
-            <p>The size difference was too small, so users couldn't tell a page title from a section title while scanning.</p>
-          </li>
-          <li>
-            <h4>Labels blended into content</h4>
-            <p>Field labels and their values looked the same, which made dense forms and tables hard to read.</p>
-          </li>
-          <li>
-            <h4>No rules for picking a font size</h4>
-            <p>Designers chose type case by case, so every new feature added more inconsistency.</p>
-          </li>
-        </ol>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          The existing hierarchy became messier. But as a B2B platform, <b>finding information
+          quickly should be our top priority</b>, so we decided
+          to tackle this problem.
+        </p>
         <div className="oec-demo oectypo-frame" style={{ marginTop: 40 }}>
           <img src="/oec-typo/problem-screen.png" width={907} height={669} alt="The OEC Portal account page before the redesign, annotated with the three problems: page and section titles can't be distinguished, labels and content can't be differentiated, and it's hard to decide which font size to use" loading="lazy" style={framedImg} />
         </div>
@@ -106,9 +117,12 @@ function MyRole() {
           Redesigning the portal's typography system
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
-          I redesigned the typography system and adjusted spacing to improve visual hierarchy, readability
-          and consistency across the whole portal, then wrote a font guideline for the design team.
+          I was responsible for redesigning the typography system and adjusting
+          spacing to improve visual hierarchy, readability, and consistency across the whole portal, and
+          for writing a typography usage guideline for the design team.
         </p>
+        {/* The account page morphing from the old type system (Roboto) to the new one (IBM Plex Sans) */}
+        <video src="/oec-typo/type-morph.mp4" poster="/oec-typo/type-morph.jpg" width={1920} height={600} autoPlay loop muted playsInline aria-label="The title and Account Information section of the OEC account detail page morphing from the old Roboto type system to the new IBM Plex Sans one: titles and labels get smaller, labels get lighter, and spacing tightens" style={{ width: '100%', height: 'auto', marginTop: 40, borderRadius: 'var(--snma-radius)', display: 'block' }} />
       </div>
     </section>
   )
@@ -125,6 +139,11 @@ function Design() {
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           To stay in line with industry standards for data-dense B2B products, I referenced Jira's and
           Flexport's type systems before defining our own.
+        </p>
+        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+          Meanwhile, Google had just released a new typeface, Roboto Flex. We had to decide whether to
+          switch to it or explore other typefaces, and we weren't sure which approach would work better for
+          visual hierarchy and readability.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
           The biggest change was doubling the space between the page title and the section title,
