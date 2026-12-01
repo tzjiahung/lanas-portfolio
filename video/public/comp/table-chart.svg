@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="table_chart" clip-path="url(#clip0_0_138)">
+<mask id="mask0_0_138" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<rect id="Bounding box" width="20" height="20" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_138)">
+<path id="table_chart_2" d="M16.5 17H4.5C4.09722 17 3.74653 16.8507 3.44792 16.5521C3.14931 16.2535 3 15.9028 3 15.5V4.5C3 4.0875 3.14931 3.73438 3.44792 3.44063C3.74653 3.14688 4.09722 3 4.5 3H16.5C16.9028 3 17.2535 3.14688 17.5521 3.44063C17.8507 3.73438 18 4.0875 18 4.5V15.5C18 15.9028 17.8507 16.2535 17.5521 16.5521C17.2535 16.8507 16.9028 17 16.5 17ZM4.5 6.75H16.5V4.5H4.5V6.75ZM6.66667 8.25H4.5V15.5H6.66667V8.25ZM14.3333 8.25V15.5H16.5V8.25H14.3333ZM12.8333 8.25H8.16667V15.5H12.8333V8.25Z" fill="#1A1C1E"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_138">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
