@@ -139,15 +139,6 @@ function Design() {
           Two levers: spacing and type scale
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
-          To stay in line with industry standards for data-dense B2B products, I referenced Jira's and
-          Flexport's type systems before defining our own.
-        </p>
-        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
-          Meanwhile, Google had just released a new typeface, Roboto Flex. We had to decide whether to
-          switch to it or explore other typefaces, and we weren't sure which approach would work better for
-          visual hierarchy and readability.
-        </p>
-        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
           The biggest change was doubling the space between the page title and the section title,
           from <b>16px to 32px</b>, so the hierarchy has room to breathe. I also refined type sizes and
           weights so labels stand apart from content.
