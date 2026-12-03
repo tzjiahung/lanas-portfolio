@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { trackClick } from './analytics.js'
 import { HERO_STARS } from './heroStars.js'
 import {
@@ -329,132 +330,161 @@ function ArticleList() {
   )
 }
 
-// About tab, built from Figma "home-page-about-v6" (node 354:4068); the top photo row started from node 511:4303.
-// Each photo is 214px tall on desktop: square photos are 214px wide, wide ones fill their column at 4:3.
-// `crop` repeats the framing set in Figma for photos that aren't simply centred.
+// About tab, built from Figma "Tab Panel" (node 516:220): the portrait, then groups of photo pairs split by "· · ·".
+// Each row holds two items mirrored around the centre: [title  photo] [photo  title].
+// Photos were exported from Figma, cropped square and colour-graded to one cool, soft look (the sticky-note
+// "Love from…" items are live sticky-note boards instead, see BOARDS).
 const ABOUT_DIR = 'home-v2/about/'
-// Top row: five square photos, 214px each on desktop like the portrait. They shrink together on narrow screens.
-const INTRO_PHOTOS = [
-  { src: 'portrait.jpg', caption: 'Hello! This is Lana Hung!', alt: 'Lana Hung' },
-  { src: 'amazon-conflux.jpg', caption: 'Building @ Amazon Conflux 2026' },
-  { src: 'seattle-ux-event.jpg', caption: 'Attending UX design events @ Seattle' },
-  { src: 'shopback-offsite.jpg', caption: 'Launching agents @ ShopBack SG Offsite' },
-  { src: 'hci-hackathon.jpg', caption: 'Hacking @ TW HCI Hackathon' },
+// Each group opens with a divider: "· · ·", its label, "· · ·" (Figma nodes 523:358, 523:369, 523:380, 551:466).
+const ABOUT_GROUPS = [
+  {
+    label: 'Lana Loves Participating in Design Communities in Seattle',
+    items: [
+      { src: 'amazon-conflux.jpg', title: 'Design Challenges', meta: '2026 @ Amazon Conflux' },
+      { src: 'expedia-ux-conference.jpg', title: 'UX Conferences', meta: '2026 @ Expedia Group Campus' },
+      { src: 'claude-hackathon.jpg', title: 'AI Hackathons', meta: '2026 @ Claude Seattle Community' },
+      { src: 'luma-events.jpg', title: 'Design Events', meta: '2026 @ Seattle Frontier Creatives' },
+    ],
+  },
+  {
+    label: 'Lana Loves Designing and Researching',
+    items: [
+      { src: 'shopback-membership.jpg', title: 'E-Commerce Products', meta: '2026 @ ShopBack' },
+      { src: 'shopback-ai-research.jpg', title: 'Research Agents', meta: '2024 - 2026 @ ShopBack' },
+      { src: 'oec-group.jpg', title: 'Logistic B2B Products', meta: '2023 - 2024 @ OEC Group' },
+      { src: 'cathay.jpg', title: 'Financial Products', meta: '2022 @ Cathay Financial Holdings' },
+    ],
+  },
+  {
+    label: <>Lana Gets Her Energy from Her Colleagues’ Notes <em>*Cries*</em></>,
+    items: [
+      { board: 'pms', title: 'Love from PMs', meta: '@ ShopBack' },
+      { board: 'designersShopBack', title: 'Love from Designers', meta: '@ ShopBack' },
+      { board: 'researchers', title: 'Love from Researchers', meta: '@ ShopBack' },
+      { board: 'designersOec', title: 'Love from Designers', meta: '@ OEC Group' },
+    ],
+  },
+  {
+    label: 'When Lana\'s Away from the Screen',
+    items: [
+      { src: 'milan.jpg', title: 'Travel', meta: '2023 @ Milan, Italy' },
+      { src: 'scuba-diving.jpg', title: 'Scuba Diving', meta: '2023 @ Canary Islands, Spain' },
+      { src: 'lego.jpg', title: 'Lego', meta: '2025 @ Austin, Texas' },
+      { src: 'volleyball.jpg', title: 'Volleyball', meta: '2025 @ Taipei, Taiwan' },
+    ],
+  },
 ]
-const LIFE_PHOTOS = [
-  { src: 'europe.jpg', caption: 'Traveling @ Europe', square: true, crop: { left: '-27.26%', top: '-11.72%', width: '148%', height: '116.59%' } },
-  { src: 'scuba-diving.jpg', caption: 'Scuba diving @ Canary Islands, Spain' },
-  { src: 'lego.jpg', caption: 'Playing lego with family and friends', square: true },
-  { src: 'volleyball.jpg', caption: 'Playing volleyball with college friends' },
-]
+
+// One colour treatment for every photo on the About page (bright, natural, refined). Change it here to adjust
+// them all. The sticky-note boards don't use it.
+const ABOUT_PHOTO_FILTER = 'brightness(1.10) contrast(0.98) saturate(0.98)'
+
+// Fine grain laid over the sticky-note backdrop (see NotesBackdrop).
+const NOTES_GRAIN = 'url("data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" '
+  + 'baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="1.6 0 0 0 -0.3 1.6 0 0 0 -0.3 1.6 0 0 0 -0.3 0 0 0 0 1"/></filter>'
+  + '<rect width="100%" height="100%" filter="url(#n)"/></svg>',
+) + '")'
 
 const about = {
-  // paddingTop + the tab panel's own 16px padding = 32px above the portrait, matching the gaps between sections.
-  // paddingInline lines every section up with the portrait's left edge (16px in), mirrored on the right.
-  panel: { display: 'flex', flexDirection: 'column', gap: 32, paddingTop: 16, paddingInline: 16 },
-  section: { display: 'flex', flexDirection: 'column', gap: 8 },
-  heading: { ...articleStyles.title, margin: 0, fontSize: 16, fontWeight: 600 },
-  intro: { display: 'flex', gap: 10, alignItems: 'flex-start' },
-  introPhoto: { margin: 0, display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0, flex: '0 1 214px' },
-  introImg: { width: '100%', aspectRatio: '1 / 1', borderRadius: 6, objectFit: 'cover', display: 'block' },
-  // Sticky notes: a collage of tilted, overlapping notes on desktop (see NOTES); a single column on phones.
-  collage: { position: 'relative', width: '100%' },
-  collageStage: { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0' },
-  notesColumn: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, paddingBlock: 8 },
-  sticky: {
-    boxSizing: 'border-box', maxWidth: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-    margin: 0, border: 'none', textAlign: 'left', color: '#1e1e1e', fontFamily: s.page.fontFamily,
-    boxShadow: '0 2px 4px rgba(0,0,0,0.06), 0 8px 20px rgba(0,0,0,0.08)',
+  // paddingTop + the tab panel's own 16px padding = 32px above the portrait; paddingInline mirrors it on the sides.
+  panel: { display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 16, paddingInline: 16, paddingBottom: 12 },
+  portrait: { alignSelf: 'center', width: 214, maxWidth: '100%', aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', filter: ABOUT_PHOTO_FILTER },
+  divider: { margin: 0, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color, textAlign: 'center' },
+  group: { display: 'flex', flexDirection: 'column', gap: 24 },
+  // Two items per row, 24px apart; on narrower screens the second item wraps under the first.
+  row: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 24 },
+  item: { margin: 0, display: 'flex', gap: 10, alignItems: 'flex-start' },
+  img: { width: 214, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0, filter: ABOUT_PHOTO_FILTER },
+  text: { width: 200, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 4, paddingBlock: 12 },
+  title: { ...articleStyles.title, margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 'normal' },
+  meta: { margin: 0, fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color },
+  // Sticky notes and their boards
+  backdrop: {
+    position: 'relative', isolation: 'isolate', overflow: 'hidden', borderRadius: 4,
+    background: '#e7f1fb',
   },
-  stickyHover: { transition: 'transform 0.2s ease, box-shadow 0.2s ease' },
+  grain: { position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none', backgroundImage: NOTES_GRAIN, backgroundSize: '160px 160px', mixBlendMode: 'overlay', opacity: 0.6 },
+  tileButton: { display: 'block', flexShrink: 0, padding: 0, border: 'none', borderRadius: 4, background: 'none', cursor: 'zoom-in', transition: 'transform 0.2s ease' },
+  sticky: {
+    boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+    textAlign: 'left', color: '#1e1e1e', fontFamily: s.page.fontFamily,
+    boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.12)',
+  },
   stickyText: { margin: 0, whiteSpace: 'pre-line', lineHeight: 1.45, fontWeight: 500 },
   stickyAuthor: { display: 'flex', flexDirection: 'column', gap: '0.25em', color: 'rgba(0,0,0,0.5)', lineHeight: 1.3 },
-  row: { display: 'grid', gap: 8 },
-  photo: { margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, minWidth: 0 },
-  frame: { position: 'relative', borderRadius: 6, overflow: 'hidden', maxWidth: '100%' },
-  caption: { ...articleStyles.meta, fontSize: 12, textAlign: 'center' },
-  journey: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 },
-  journeyLine: { fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color },
+  lightbox: {
+    position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: 'rgba(0, 30, 60, 0.45)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', cursor: 'zoom-out',
+  },
+  lightboxBoard: { borderRadius: 8, cursor: 'default', boxShadow: '0 24px 60px rgba(0, 30, 60, 0.3)' },
+  lightboxColumn: {
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, padding: 24,
+    width: 'min(90vw, 420px)', boxSizing: 'border-box', maxHeight: '85vh', overflowY: 'auto',
+  },
+  lightboxClose: {
+    position: 'fixed', top: 16, right: 16, width: 40, height: 40, borderRadius: 20, border: 'none', cursor: 'pointer',
+    background: 'rgba(255,255,255,0.9)', color: '#004578', fontSize: 24, lineHeight: '40px', padding: 0,
+  },
+  // Phones: one item per line, photo on the left and its text beside it.
+  mobileGroup: { display: 'flex', flexDirection: 'column', gap: 16 },
+  mobileImg: { width: 128, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0, filter: ABOUT_PHOTO_FILTER },
+  mobileText: { minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, paddingBlock: 8 },
 }
 
-// "My Design Journey..." lines, from Figma node 359:4673 (copy edited for grammar).
-const JOURNEY = [
-  '2026 Product Designer at ShopBack, designing membership and identity edge-case flows for deactivated users.',
-  '2024 UX Researcher at ShopBack, researching e-commerce products and AI experiences.',
-  '2023 Product Designer at OEC Group, designing a B2B logistics platform and finance modules.',
-  '2022 UX/UI Design Intern at Cathay Financial Holdings, designing social features to boost engagement in health and fitness.',
-]
-
-function IntroPhoto({ src, caption, alt }) {
-  return (
-    <figure style={about.introPhoto}>
-      <img src={ABOUT_DIR + src} alt={alt || caption} loading="lazy" style={about.introImg} />
-      <figcaption style={{ ...about.caption, textAlign: 'left' }}>{caption}</figcaption>
-    </figure>
-  )
-}
-
-// "From My Colleagues" sticky notes, from FigJam "lanas-port-jam", page "testimonials" (node 10:66).
-// w and h are each note's size on the board at 8px text; the page draws them NOTE_SCALE times larger.
-// x, y and r place each note in the desktop collage: its top-left corner in px on a COLLAGE.width-wide stage,
-// and its tilt in degrees. Later notes sit on top of earlier ones.
+// "Love from…" boards: the sticky notes from FigJam "lanas-port-jam", page "testimonials" (node 10:65).
+// Each board keeps the notes' sizes (at 8px text) and places (x, y from the board's top-left) as on FigJam.
 const NOTE_COLORS = { yellow: '#ffe299', red: '#ffafa3', blue: '#a8daff', teal: '#b3f4ef', violet: '#d3bdff' }
-const NOTES = [
-  {
-    author: 'Iju Hsu', role: 'UX Research Manager & PM @ ShopBack', color: 'yellow', w: 255, h: 147, x: 79, y: 21, r: -3,
-    text: 'Having you on our research team was one of the best decisions I made at ShopBack. Seeing how much you’ve grown makes me so proud, and I’m thrilled for you as you pursue your dream.\n\nby MUMMY (note: Iju’s my manager - one of the best managers on the earth!! 🤭)',
+const BOARDS = {
+  pms: {
+    w: 129, h: 279, notes: [
+      { author: 'Hai Line Hua', role: 'Technical Product Manager @ ShopBack', color: 'red', w: 128, h: 130, x: 0, y: 0,
+        text: 'Hi Lana!\nI will miss your soft spoken voice yet full of wisdom and insights. Thanks for supporting the projects we’ve worked on and loved those time together!' },
+      { author: 'Charles Lu', role: 'Product Manager @ ShopBack', color: 'blue', w: 128, h: 128, x: 1, y: 151,
+        text: 'Thanks for always bringing the user perspective to the table, Lana — it’s been such a pleasure working with you!' },
+    ],
   },
-  {
-    author: 'Hai Line Hua', role: 'Technical Product Manager @ ShopBack', color: 'red', w: 128, h: 130, x: 479, y: 60, r: 4,
-    text: 'Hi Lana!\nI will miss your soft spoken voice yet full of wisdom and insights. Thanks for supporting the projects we’ve worked on and loved those time together!',
+  designersShopBack: {
+    w: 400, h: 358, notes: [
+      { author: 'Zhenzhen Liu', role: 'Product Designer @ ShopBack', color: 'teal', w: 222, h: 130, x: 96, y: 0,
+        text: 'Hi Lana😄\nIt was great meeting you at ShopBack!\n\nI loved how you presented your ideas, your talk was interactive, smooth, and engaging. You\'re not just a builder, you\'re also a good seller, I\'m confident you\'ll do great in the coming new chapter ❤️' },
+      { author: 'Angelica Dilidili', role: 'Product Designer @ ShopBack', color: 'violet', w: 222, h: 214, x: 0, y: 144,
+        text: 'Hello Lana!!!\n\nIt’s always a joy working with you. I’ve loved every time we worked together!\n\nYou’re amazing at what you do from your craft to your persistence. Thank you for making UTs bearable, especially the synthesis (pre-AI era). You always bring such a unique perspective and you’re never afraid to challenge anything.\n\nThank you for bringing such a fun and lively environment to the team. I’m gonna really miss working with you and all of our debrief sessions.' },
+      { author: 'Becher Ku', role: 'Product Design Manager @ ShopBack', color: 'red', w: 128, h: 128, x: 240, y: 144,
+        text: 'nosy and busy body great as a researcher' },
+      { author: 'Becher Ku', role: 'Product Design Manager @ ShopBack', color: 'red', w: 128, h: 142, x: 272, y: 199,
+        text: 'So glad our paths crossed, and we\'re all going to miss that energy you bring. It\'s been incredible watching you grow from a researcher into a builder. Can\'t wait to hear all about life on the other side of the globe!' },
+    ],
   },
-  {
-    author: 'Charles Lu', role: 'Product Manager @ ShopBack', color: 'blue', w: 128, h: 128, x: 674, y: 39, r: -3,
-    text: 'Thanks for always bringing the user perspective to the table, Lana — it’s been such a pleasure working with you!',
+  researchers: {
+    w: 255, h: 306, notes: [
+      { author: 'Iju Hsu', role: 'UX Research Manager & PM @ ShopBack', color: 'yellow', w: 255, h: 147, x: 0, y: 0,
+        text: 'Having you on our research team was one of the best decisions I made at ShopBack. Seeing how much you’ve grown makes me so proud, and I’m thrilled for you as you pursue your dream.\n\nby MUMMY (note: Iju’s my manager - one of the best managers on the earth!! 🤭)' },
+      { author: 'Gemma Chrisia', role: 'UX Researcher @ ShopBack', color: 'blue', w: 222, h: 142, x: 17, y: 164,
+        text: 'Hey Lana, my buddy since day one!\n\nI loved being explained things by you, because it\'s always so clear and structured~ I learned so much from you. Your way of working, the way you take initiative, the craft you put into everything you do. It\'s been amazing watching you grow into an AI expert over this past year🤖' },
+    ],
   },
-  {
-    author: 'Becher Ku', role: 'Product Design Manager @ ShopBack', color: 'red', w: 128, h: 128, x: 859, y: 14, r: 5,
-    text: 'nosy and busy body great as a researcher',
+  designersOec: {
+    w: 222, h: 201, notes: [
+      { author: 'Yu-Hsuan Sung', role: 'Product Designer @ OEC Group', color: 'red', w: 222, h: 201, x: 0, y: 0,
+        text: 'Lana is a highly thorough and hardworking designer. I\'ve seen how quickly she\'s grown during this year. When there was an urgent and complicated project, she dealed with it with strong logic and organization. In result, she handled all the problem successfully with a outstanding design.\n\nAs for personality, she’s a very outgoing and easy going girl who always has smile on her face. Therefore, I highly recommend Lana for her excellent design skills and ability to collaborate.' },
+    ],
   },
-  {
-    author: 'Becher Ku', role: 'Product Design Manager @ ShopBack', color: 'red', w: 128, h: 142, x: 832, y: 191, r: -4,
-    text: 'So glad our paths crossed, and we\'re all going to miss that energy you bring. It\'s been incredible watching you grow from a researcher into a builder. Can\'t wait to hear all about life on the other side of the globe!',
-  },
-  {
-    author: 'Angelica Dilidili', role: 'Product Designer @ ShopBack', color: 'violet', w: 222, h: 214, x: 96, y: 282, r: 2,
-    text: 'Hello Lana!!!\n\nIt’s always a joy working with you. I’ve loved every time we worked together!\n\nYou’re amazing at what you do from your craft to your persistence. Thank you for making UTs bearable, especially the synthesis (pre-AI era). You always bring such a unique perspective and you’re never afraid to challenge anything.\n\nThank you for bringing such a fun and lively environment to the team. I’m gonna really miss working with you and all of our debrief sessions.',
-  },
-  {
-    author: 'Zhenzhen Liu', role: 'Product Designer @ ShopBack', color: 'teal', w: 222, h: 130, x: 434, y: 265, r: -2,
-    text: 'Hi Lana😄\nIt was great meeting you at ShopBack!\n\nI loved how you presented your ideas, your talk was interactive, smooth, and engaging. You\'re not just a builder, you\'re also a good seller, I\'m confident you\'ll do great in the coming new chapter ❤️',
-  },
-  {
-    author: 'Gemma Chrisia', role: 'UX Researcher @ ShopBack', color: 'blue', w: 222, h: 142, x: 642, y: 413, r: 3,
-    text: 'Hey Lana, my buddy since day one!\n\nI loved being explained things by you, because it\'s always so clear and structured~ I learned so much from you. Your way of working, the way you take initiative, the craft you put into everything you do. It\'s been amazing watching you grow into an AI expert over this past year🤖',
-  },
-]
-// The desktop collage is laid out on this stage and scaled down as a whole when the panel is narrower.
-const COLLAGE = { width: 1135, height: 640 }
-// Desktop draws notes 1.5x the board (12px text); phones 1.3x.
-const NOTE_SCALE = { desktop: 1.5, mobile: 1.3 }
+}
 
-function AboutPhoto({ src, caption, square, crop }) {
-  const frame = square ? { width: 214, aspectRatio: '1 / 1' } : { width: '100%', aspectRatio: '240 / 180' }
-  const img = crop
-    ? { position: 'absolute', maxWidth: 'none', ...crop }
-    : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }
+// Backdrop behind the sticky notes: the home page's light background blue (#e7f1fb, the middle of its
+// #eff6fc → #deecf9 gradient) with fine grain over it.
+function NotesBackdrop({ style, children, ...rest }) {
   return (
-    <figure style={about.photo}>
-      <div style={{ ...about.frame, ...frame }}>
-        <img src={ABOUT_DIR + src} alt={caption} loading="lazy" style={{ ...img, display: 'block' }} />
-      </div>
-      <figcaption style={about.caption}>{caption}</figcaption>
-    </figure>
+    <div style={{ ...about.backdrop, ...style }} {...rest}>
+      <div style={about.grain} aria-hidden="true" />
+      {children}
+    </div>
   )
 }
 
 // One sticky note drawn at `scale` times its board size. Padding, text and author sizes all follow the scale.
-function Sticky({ note, scale, style, ...rest }) {
+function Sticky({ note, scale, style }) {
   return (
     <div
       style={{
@@ -462,7 +492,6 @@ function Sticky({ note, scale, style, ...rest }) {
         width: note.w * scale, minHeight: note.h * scale, padding: 12 * scale, gap: 12 * scale,
         background: NOTE_COLORS[note.color], fontSize: 8 * scale,
       }}
-      {...rest}
     >
       <p style={about.stickyText}>{note.text}</p>
       <span style={{ ...about.stickyAuthor, fontSize: 6.5 * scale }}>
@@ -473,75 +502,124 @@ function Sticky({ note, scale, style, ...rest }) {
   )
 }
 
-// Hovering a note enlarges it slightly, keeping its tilt, and brings it to the front.
-function ColleagueNotes({ isMobile }) {
-  const [stageScale, setStageScale] = React.useState(1)
-  const collageRef = React.useRef(null)
-  React.useEffect(() => {
-    const el = collageRef.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setStageScale(Math.min(1, el.clientWidth / COLLAGE.width)))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [isMobile])
-
-  function renderNote(note, i) {
-    const tilt = isMobile ? (i % 2 ? 1.5 : -1.5) : note.r
-    const rest = `rotate(${tilt}deg)`
-    const place = isMobile ? null : { position: 'absolute', left: note.x, top: note.y, zIndex: i }
-    return (
-      <Sticky
-        key={note.text}
-        note={note}
-        scale={isMobile ? NOTE_SCALE.mobile : NOTE_SCALE.desktop}
-        style={{ ...about.stickyHover, ...place, transform: rest }}
-        onMouseEnter={(e) => {
-          const st = e.currentTarget.style
-          st.transform = `${rest} scale(1.015)`; st.zIndex = 50; st.boxShadow = '0 6px 12px rgba(0,0,0,0.08), 0 16px 36px rgba(0,0,0,0.12)'
-        }}
-        onMouseLeave={(e) => {
-          const st = e.currentTarget.style
-          st.transform = rest; st.zIndex = isMobile ? '' : i; st.boxShadow = ''
-        }}
-      />
-    )
-  }
-
-  if (isMobile) return <div style={about.notesColumn}>{NOTES.map(renderNote)}</div>
+// A board's notes in their FigJam places, `scale` times their board size, with BOARD_PAD around them.
+const BOARD_PAD = 28
+function BoardStage({ board, scale }) {
   return (
-    <div ref={collageRef} style={{ ...about.collage, height: COLLAGE.height * stageScale }}>
-      <div style={{ ...about.collageStage, width: COLLAGE.width, height: COLLAGE.height, transform: `scale(${stageScale})` }}>
-        {NOTES.map(renderNote)}
-      </div>
+    <div style={{ position: 'relative', width: (board.w + BOARD_PAD * 2) * scale, height: (board.h + BOARD_PAD * 2) * scale }}>
+      {board.notes.map((n, i) => (
+        <Sticky key={i} note={n} scale={scale} style={{ position: 'absolute', left: (n.x + BOARD_PAD) * scale, top: (n.y + BOARD_PAD) * scale }} />
+      ))}
     </div>
   )
 }
 
-function AboutSection({ title, children }) {
+// The square tile in the About list: the whole board shrunk to fit. Clicking it opens the board at reading size.
+function BoardTile({ boardKey, title, size }) {
+  const board = BOARDS[boardKey]
+  const [open, setOpen] = React.useState(false)
+  const scale = Math.min(size / (board.w + BOARD_PAD * 2), size / (board.h + BOARD_PAD * 2))
   return (
-    <section style={about.section}>
-      <h3 style={about.heading}>{title}</h3>
-      {children}
-    </section>
+    <>
+      <button
+        type="button"
+        aria-label={`Read the notes: ${title}`}
+        onClick={() => { setOpen(true); trackClick(title, 'home_about_notes') }}
+        style={{ ...about.tileButton, width: size, height: size }}
+        onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.015)' }}
+        onMouseLeave={(e) => { e.currentTarget.style.transform = '' }}
+      >
+        <NotesBackdrop style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <BoardStage board={board} scale={scale} />
+        </NotesBackdrop>
+      </button>
+      {open && <BoardLightbox board={board} title={title} onClose={() => setOpen(false)} />}
+    </>
   )
 }
 
+// Full-screen view of one board, in a square. Desktop keeps the FigJam layout, as large as fits (up to 2.4x, about 19px text);
+// phones list the notes one under another at 1.5x (12px text) so they stay readable.
+function BoardLightbox({ board, title, onClose }) {
+  const [vw, setVw] = React.useState(window.innerWidth)
+  const [vh, setVh] = React.useState(window.innerHeight)
+  React.useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onResize = () => { setVw(window.innerWidth); setVh(window.innerHeight) }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [onClose])
+  // Square, like the tiles: the board's longer side plus padding, with the notes centred in it.
+  const side = Math.max(board.w, board.h) + BOARD_PAD * 2
+  const fit = Math.min(2.4, (vw * 0.9) / side, (vh * 0.85) / side)
+  const stacked = fit < 1.4
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label={title} style={about.lightbox} onClick={onClose}>
+      <NotesBackdrop
+        style={{
+          ...about.lightboxBoard,
+          ...(stacked ? about.lightboxColumn : { width: side * fit, height: side * fit, display: 'flex', alignItems: 'center', justifyContent: 'center' }),
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {stacked
+          ? board.notes.map((n, i) => <Sticky key={i} note={n} scale={1.5} style={{ position: 'relative' }} />)
+          : <BoardStage board={board} scale={fit} />}
+      </NotesBackdrop>
+      <button type="button" aria-label="Close" onClick={onClose} style={about.lightboxClose}>×</button>
+    </div>,
+    document.body,
+  )
+}
+
+// `side` is where the text sits: 'left' items are right-aligned against their photo, 'right' items left-aligned.
+function AboutItem({ src, board, title, meta, side, isMobile }) {
+  const img = board
+    ? <BoardTile boardKey={board} title={`${title} ${meta}`} size={isMobile ? 128 : 214} />
+    : <img src={ABOUT_DIR + src} alt={title} loading="lazy" style={isMobile ? about.mobileImg : about.img} />
+  // Desktop keeps each line whole, as in Figma: long titles run past the 200px column, away from the photo.
+  const nowrap = isMobile ? null : { whiteSpace: 'nowrap', textWrap: 'nowrap' }
+  const text = (
+    <figcaption style={isMobile ? about.mobileText : { ...about.text, alignItems: side === 'left' ? 'flex-end' : 'flex-start', textAlign: side }}>
+      <p style={{ ...about.title, ...nowrap }}>{title}</p>
+      <p style={{ ...about.meta, ...nowrap }}>{meta}</p>
+    </figcaption>
+  )
+  return <figure style={about.item}>{side === 'left' && !isMobile ? <>{text}{img}</> : <>{img}{text}</>}</figure>
+}
+
 function AboutPanel({ isMobile }) {
-  const row = { ...about.row, gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)' }
   return (
     <div style={about.panel}>
-      <div style={about.intro}>{INTRO_PHOTOS.map((p) => <IntroPhoto key={p.src} {...p} />)}</div>
-      <AboutSection title="My Design Journey...">
-        <ul style={about.journey}>
-          {JOURNEY.map((line) => <li key={line} style={about.journeyLine}>{line}</li>)}
-        </ul>
-      </AboutSection>
-      <AboutSection title="From My Colleagues, I Received...">
-        <ColleagueNotes isMobile={isMobile} />
-      </AboutSection>
-      <AboutSection title="Outside of Work, I Love...">
-        <div style={row}>{LIFE_PHOTOS.map((p) => <AboutPhoto key={p.src} {...p} />)}</div>
-      </AboutSection>
+      <img src={ABOUT_DIR + 'portrait.jpg'} alt="Lana Hung" style={about.portrait} />
+      {ABOUT_GROUPS.map(({ label, items }, g) => (
+        <React.Fragment key={g}>
+          <div style={about.divider}>
+            <span aria-hidden="true">· · ·</span>
+            <h3 style={{ margin: 0, font: 'inherit' }}>{label}</h3>
+            <span aria-hidden="true">· · ·</span>
+          </div>
+          {isMobile ? (
+            <div style={about.mobileGroup}>{items.map((it) => <AboutItem key={it.src || it.board} {...it} isMobile />)}</div>
+          ) : (
+            <div style={about.group}>
+              {[items.slice(0, 2), items.slice(2, 4)].map((pair, r) => (
+                <div key={r} style={about.row}>
+                  <AboutItem {...pair[0]} side="left" />
+                  <AboutItem {...pair[1]} side="right" />
+                </div>
+              ))}
+            </div>
+          )}
+        </React.Fragment>
+      ))}
     </div>
   )
 }
