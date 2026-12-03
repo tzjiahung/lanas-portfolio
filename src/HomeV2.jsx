@@ -335,32 +335,49 @@ function ArticleList() {
 // Photos were exported from Figma, cropped square and colour-graded to one cool, soft look (the sticky-note
 // "Love from…" items are live sticky-note boards instead, see BOARDS).
 const ABOUT_DIR = 'home-v2/about/'
+// Each group opens with a divider: "· · ·", its label, "· · ·" (Figma nodes 523:358, 523:369, 523:380, 551:466).
 const ABOUT_GROUPS = [
-  [
-    { src: 'amazon-conflux.jpg', title: 'Building Design Products', meta: '2026 @ Amazon Conflux' },
-    { src: 'expedia-ux-conference.jpg', title: 'Participating in UX Conferences', meta: '2026 @ Expedia Group Campus' },
-    { src: 'claude-hackathon.jpg', title: 'Participating in Hackathons', meta: '2026 @ Claude Seattle Community' },
-    { src: 'luma-events.jpg', title: 'Participating in Luma Events', meta: '2026 @ Seattle Frontier Creatives' },
-  ],
-  [
-    { src: 'shopback-membership.jpg', title: 'Designing Membership & Identity', meta: '2026 @ ShopBack' },
-    { src: 'shopback-ai-research.jpg', title: 'Researching AI E-commerce Products', meta: '2024 - 2026 @ ShopBack' },
-    { src: 'oec-group.jpg', title: 'Designing Logistic B2B Products', meta: '2023 - 2024 @ OEC Group' },
-    { src: 'cathay.jpg', title: 'Designing Financial Products', meta: '2022 @ Cathay Financial Holdings' },
-  ],
-  [
-    { board: 'pms', title: 'Love from PMs', meta: '@ ShopBack' },
-    { board: 'designersShopBack', title: 'Love from Designers', meta: '@ ShopBack' },
-    { board: 'researchers', title: 'Love from Researchers', meta: '@ ShopBack' },
-    { board: 'designersOec', title: 'Love from Designers', meta: '@ OEC Group' },
-  ],
-  [
-    { src: 'milan.jpg', title: 'Traveling', meta: '2023 @ Milan, Italy' },
-    { src: 'scuba-diving.jpg', title: 'Scuba Diving', meta: '2023 @ Canary Islands, Spain' },
-    { src: 'lego.jpg', title: 'Playing lego with family and friends', meta: '2025 @ Austin, Texas' },
-    { src: 'volleyball.jpg', title: 'Playing volleyball with college friends', meta: '2025 @ Taipei, Taiwan' },
-  ],
+  {
+    label: 'Lana Loves Participating in Design Communities in Seattle',
+    items: [
+      { src: 'amazon-conflux.jpg', title: 'Design Challenges', meta: '2026 @ Amazon Conflux' },
+      { src: 'expedia-ux-conference.jpg', title: 'UX Conferences', meta: '2026 @ Expedia Group Campus' },
+      { src: 'claude-hackathon.jpg', title: 'AI Hackathons', meta: '2026 @ Claude Seattle Community' },
+      { src: 'luma-events.jpg', title: 'Design Events', meta: '2026 @ Seattle Frontier Creatives' },
+    ],
+  },
+  {
+    label: 'Lana Loves Designing and Researching',
+    items: [
+      { src: 'shopback-membership.jpg', title: 'E-Commerce Products', meta: '2026 @ ShopBack' },
+      { src: 'shopback-ai-research.jpg', title: 'Research Agents', meta: '2024 - 2026 @ ShopBack' },
+      { src: 'oec-group.jpg', title: 'Logistic B2B Products', meta: '2023 - 2024 @ OEC Group' },
+      { src: 'cathay.jpg', title: 'Financial Products', meta: '2022 @ Cathay Financial Holdings' },
+    ],
+  },
+  {
+    label: <>Lana Gets Her Energy from Her Colleagues’ Notes <em>*Cries*</em></>,
+    items: [
+      { board: 'pms', title: 'Love from PMs', meta: '@ ShopBack' },
+      { board: 'designersShopBack', title: 'Love from Designers', meta: '@ ShopBack' },
+      { board: 'researchers', title: 'Love from Researchers', meta: '@ ShopBack' },
+      { board: 'designersOec', title: 'Love from Designers', meta: '@ OEC Group' },
+    ],
+  },
+  {
+    label: 'When Lana\'s Away from the Screen',
+    items: [
+      { src: 'milan.jpg', title: 'Travel', meta: '2023 @ Milan, Italy' },
+      { src: 'scuba-diving.jpg', title: 'Scuba Diving', meta: '2023 @ Canary Islands, Spain' },
+      { src: 'lego.jpg', title: 'Lego', meta: '2025 @ Austin, Texas' },
+      { src: 'volleyball.jpg', title: 'Volleyball', meta: '2025 @ Taipei, Taiwan' },
+    ],
+  },
 ]
+
+// One colour treatment for every photo on the About page (bright, natural, refined). Change it here to adjust
+// them all. The sticky-note boards don't use it.
+const ABOUT_PHOTO_FILTER = 'brightness(1.10) contrast(0.98) saturate(0.98)'
 
 // Fine grain laid over the sticky-note backdrop (see NotesBackdrop).
 const NOTES_GRAIN = 'url("data:image/svg+xml,' + encodeURIComponent(
@@ -371,14 +388,14 @@ const NOTES_GRAIN = 'url("data:image/svg+xml,' + encodeURIComponent(
 
 const about = {
   // paddingTop + the tab panel's own 16px padding = 32px above the portrait; paddingInline mirrors it on the sides.
-  panel: { display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 16, paddingInline: 16 },
-  portrait: { alignSelf: 'center', width: 214, maxWidth: '100%', aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block' },
-  divider: { margin: 0, fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color, textAlign: 'center' },
+  panel: { display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 16, paddingInline: 16, paddingBottom: 12 },
+  portrait: { alignSelf: 'center', width: 214, maxWidth: '100%', aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', filter: ABOUT_PHOTO_FILTER },
+  divider: { margin: 0, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color, textAlign: 'center' },
   group: { display: 'flex', flexDirection: 'column', gap: 24 },
   // Two items per row, 24px apart; on narrower screens the second item wraps under the first.
   row: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 24 },
   item: { margin: 0, display: 'flex', gap: 10, alignItems: 'flex-start' },
-  img: { width: 214, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0 },
+  img: { width: 214, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0, filter: ABOUT_PHOTO_FILTER },
   text: { width: 200, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 4, paddingBlock: 12 },
   title: { ...articleStyles.title, margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 'normal' },
   meta: { margin: 0, fontSize: 14, lineHeight: 'normal', color: articleStyles.meta.color },
@@ -411,7 +428,7 @@ const about = {
   },
   // Phones: one item per line, photo on the left and its text beside it.
   mobileGroup: { display: 'flex', flexDirection: 'column', gap: 16 },
-  mobileImg: { width: 128, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0 },
+  mobileImg: { width: 128, aspectRatio: '1 / 1', borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0, filter: ABOUT_PHOTO_FILTER },
   mobileText: { minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, paddingBlock: 8 },
 }
 
@@ -582,9 +599,13 @@ function AboutPanel({ isMobile }) {
   return (
     <div style={about.panel}>
       <img src={ABOUT_DIR + 'portrait.jpg'} alt="Lana Hung" style={about.portrait} />
-      {ABOUT_GROUPS.map((items, g) => (
+      {ABOUT_GROUPS.map(({ label, items }, g) => (
         <React.Fragment key={g}>
-          <p style={about.divider} aria-hidden="true">· · ·</p>
+          <div style={about.divider}>
+            <span aria-hidden="true">· · ·</span>
+            <h3 style={{ margin: 0, font: 'inherit' }}>{label}</h3>
+            <span aria-hidden="true">· · ·</span>
+          </div>
           {isMobile ? (
             <div style={about.mobileGroup}>{items.map((it) => <AboutItem key={it.src || it.board} {...it} isMobile />)}</div>
           ) : (
