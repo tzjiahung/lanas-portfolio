@@ -298,19 +298,15 @@ function ArticleList() {
             onClick={() => trackClick(a.title, 'home_articles', { link_url: a.url })}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = 'rgba(0,120,212,0.06)'
-              const arr = e.currentTarget.querySelector('[data-arr]')
-              if (arr) arr.style.transform = 'translateX(2px)'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'transparent'
-              const arr = e.currentTarget.querySelector('[data-arr]')
-              if (arr) arr.style.transform = 'translateX(0)'
             }}
           >
             <span style={{ ...articleStyles.num, fontFamily: 'inherit', color: 'rgba(0,69,120,0.55)' }}>{String(i + 1).padStart(2, '0')}</span>
             <ArticleThumb url={a.url} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: 1 }}>
-              <span style={{ ...articleStyles.title, fontSize: 16, fontWeight: 600, color: '#1d1d1d' }}>{a.title}</span>
+              <span style={{ ...articleStyles.title, fontSize: 16, fontWeight: 600, color: '#1d1d1d' }}>{a.title}<span data-arr style={{ ...articleStyles.arrow, color: '#1d1d1d', display: 'inline-block', marginLeft: 4, verticalAlign: '-3px' }}><ArrowOut size={16} /></span></span>
               <span style={{ ...articleStyles.meta, fontSize: 14, color: 'rgba(0,0,0,0.5)' }}>
                 {a.tag && <span style={{ ...articleTag, ...ARTICLE_TAG_COLORS[a.tag] }}>{a.tag}</span>}
                 {a.date}
@@ -322,7 +318,6 @@ function ArticleList() {
                 )}
               </span>
             </div>
-            <span data-arr style={articleStyles.arrow}><ArrowOut /></span>
           </a>
         </li>
       ))}
@@ -350,7 +345,7 @@ const ABOUT_GROUPS = [
     label: 'Lana Loves Designing and Researching',
     items: [
       { src: 'shopback-membership.jpg', title: 'E-Commerce Products', meta: '2026 @ ShopBack' },
-      { src: 'shopback-ai-research.jpg', title: 'Research Agents', meta: '2024 - 2026 @ ShopBack' },
+      { src: 'shopback-ai-research.jpg', title: 'AI Research Agents', meta: '2024 - 2026 @ ShopBack' },
       { src: 'oec-group.jpg', title: 'Logistic B2B Products', meta: '2023 - 2024 @ OEC Group' },
       { src: 'cathay.jpg', title: 'Financial Products', meta: '2022 @ Cathay Financial Holdings' },
     ],
