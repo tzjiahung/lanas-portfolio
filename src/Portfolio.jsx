@@ -393,7 +393,7 @@ function buildWorksMarkdown() {
 }
 
 // `hoverZoom={false}` turns off the cover's zoom on hover.
-export function CaseStudy({ id, title, role, year, desc, cover, url, tags, tagColor, compact, imgHeight, fill, aspectRatio, hoverZoom = true, titleSize = 14, subtitle }) {
+export function CaseStudy({ id, title, role, year, desc, cover, url, tags, tagColor, compact, imgHeight, fill, aspectRatio, hoverZoom = true, titleSize = 14, titleColor = '#2a1e2e', subtitle }) {
   const [hover, setHover] = React.useState(false);
   const Tag = url ? 'a' : 'article';
   const isInternal = url && url.startsWith('#/');
@@ -444,7 +444,7 @@ export function CaseStudy({ id, title, role, year, desc, cover, url, tags, tagCo
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-          <h3 style={{ margin: 0, fontSize: titleSize, fontWeight: 600, color: '#2a1e2e', letterSpacing: '0em' }}>{title}</h3>
+          <h3 style={{ margin: 0, fontSize: titleSize, fontWeight: 600, color: titleColor, letterSpacing: '0em' }}>{title}</h3>
         </div>
         {subtitle && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: 'rgba(0,0,0,0.5)' }}>{subtitle}</p>}
       </div>

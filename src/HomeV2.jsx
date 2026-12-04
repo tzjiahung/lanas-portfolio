@@ -310,7 +310,7 @@ function ArticleList() {
             <span style={{ ...articleStyles.num, fontFamily: 'inherit', color: 'rgba(0,69,120,0.55)' }}>{String(i + 1).padStart(2, '0')}</span>
             <ArticleThumb url={a.url} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: 1 }}>
-              <span style={{ ...articleStyles.title, fontSize: 16, fontWeight: 600 }}>{a.title}</span>
+              <span style={{ ...articleStyles.title, fontSize: 16, fontWeight: 600, color: '#1d1d1d' }}>{a.title}</span>
               <span style={{ ...articleStyles.meta, fontSize: 14, color: 'rgba(0,0,0,0.5)' }}>
                 {a.tag && <span style={{ ...articleTag, ...ARTICLE_TAG_COLORS[a.tag] }}>{a.tag}</span>}
                 {a.date}
@@ -356,7 +356,7 @@ const ABOUT_GROUPS = [
     ],
   },
   {
-    label: <>Lana Gets Her Energy from Her Colleagues’ Notes <em>*Cries*</em></>,
+    label: <>Lana Gets Energy from Her Colleagues’ Notes <em>*Cries*</em></>,
     items: [
       { board: 'pms', title: 'Love from PMs', meta: '@ ShopBack' },
       { board: 'designersShopBack', title: 'Love from Designers', meta: '@ ShopBack' },
@@ -588,7 +588,7 @@ function AboutItem({ src, board, title, meta, side, isMobile }) {
   const nowrap = isMobile ? null : { whiteSpace: 'nowrap', textWrap: 'nowrap' }
   const text = (
     <figcaption style={isMobile ? about.mobileText : { ...about.text, alignItems: side === 'left' ? 'flex-end' : 'flex-start', textAlign: side }}>
-      <p style={{ ...about.title, ...nowrap }}>{title}</p>
+      <p style={{ ...about.title, color: 'rgba(58,46,58,0.6)', ...nowrap }}>{title}</p>
       <p style={{ ...about.meta, ...nowrap }}>{meta}</p>
     </figcaption>
   )
@@ -603,7 +603,7 @@ function AboutPanel({ isMobile }) {
         <React.Fragment key={g}>
           <div style={about.divider}>
             <span aria-hidden="true">· · ·</span>
-            <h3 style={{ margin: 0, font: 'inherit' }}>{label}</h3>
+            <h3 style={{ ...about.title, color: '#1d1d1d' }}>{label}</h3>
             <span aria-hidden="true">· · ·</span>
           </div>
           {isMobile ? (
@@ -663,7 +663,7 @@ export default function HomeV2() {
               <span aria-hidden="true" style={s.glassSheen} />
               {tab === 'work' ? (
                 <div style={{ ...s.workGrid, gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr' }}>
-                  {HOME_WORKS.map((w) => <CaseStudy key={w.id} {...w} aspectRatio="760 / 487" hoverZoom={false} titleSize={16} />)}
+                  {HOME_WORKS.map((w) => <CaseStudy key={w.id} {...w} aspectRatio="760 / 487" hoverZoom={false} titleSize={16} titleColor="#1d1d1d" />)}
                 </div>
               ) : tab === 'article' ? (
                 <ArticleList />
