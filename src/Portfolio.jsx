@@ -37,10 +37,10 @@ const TWEAK_DEFAULTS = {
 
 const ART_W_PORTFOLIO = 1440;
 
-export function ArrowOut() {
+export function ArrowOut({ size = 10 }) {
   return (
     <svg
-      width="10" height="10" viewBox="0 0 10 10"
+      width={size} height={size} viewBox="0 0 10 10"
       style={{ display: 'inline-block', marginLeft: 2, verticalAlign: 'baseline' }}
       aria-hidden="true"
     >
