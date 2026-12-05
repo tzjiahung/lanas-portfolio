@@ -333,7 +333,7 @@ const ABOUT_DIR = 'home-v2/about/'
 // Each group opens with a divider: "· · ·", its label, "· · ·" (Figma nodes 523:358, 523:369, 523:380, 551:466).
 const ABOUT_GROUPS = [
   {
-    label: 'Lana Loves Participating in Design Communities in Seattle',
+    label: 'Lana Loves Participating in Design Communities',
     items: [
       { src: 'amazon-conflux.jpg', title: 'Design Challenges', meta: '2026 @ Amazon Conflux' },
       { src: 'expedia-ux-conference.jpg', title: 'UX Conferences', meta: '2026 @ Expedia Group Campus' },
