@@ -144,6 +144,11 @@ const s = {
     ].join(', '),
     padding: 16,
   },
+  // Copy of the switcher pinned to the top of the window. It slides down once the real one has scrolled out of view.
+  floatingTabs: {
+    position: 'fixed', top: 12, left: '50%', zIndex: 10,
+    transition: 'opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.1, 0.5, 1)',
+  },
   workGrid: { display: 'grid', gap: 24 },
   footer: { width: '100%', display: 'flex', justifyContent: 'center', padding: '24px' },
   changelog: { display: 'flex', alignItems: 'center', gap: 10 },
@@ -239,7 +244,8 @@ const HOME_TABS = [
 ]
 
 // Glass segment control. One white pill sits under the selected tab and slides to the next one.
-function GlassTabs({ value, onSelect }) {
+// `floating` is the copy pinned to the top of the window: it skips the ids so they stay unique on the page.
+function GlassTabs({ value, onSelect, floating = false }) {
   const btns = React.useRef({})
   const [thumb, setThumb] = React.useState(null)
 
@@ -261,14 +267,14 @@ function GlassTabs({ value, onSelect }) {
   }, [value])
 
   return (
-    <div role="tablist" aria-label="Work and articles" style={s.tabs}>
+    <div role="tablist" aria-label={floating ? 'Work and articles (pinned)' : 'Work and articles'} style={s.tabs}>
       {thumb && <span aria-hidden="true" style={{ ...s.tabsThumb, width: thumb.w, transform: `translateX(${thumb.x}px)` }} />}
       {HOME_TABS.map(({ id, label }) => {
         const active = id === value
         return (
           <button
             key={id} ref={(el) => { btns.current[id] = el }}
-            type="button" role="tab" id={`home-v2-tab-${id}`} aria-selected={active} aria-controls={`home-v2-panel-${id}`}
+            type="button" role="tab" id={floating ? undefined : `home-v2-tab-${id}`} aria-selected={active} aria-controls={floating ? undefined : `home-v2-panel-${id}`}
             onClick={() => onSelect(id)}
             style={{ ...s.tab, color: active ? '#004578' : 'rgba(0,69,120,0.8)' }}
           >
@@ -622,6 +628,17 @@ function AboutPanel({ isMobile }) {
 export default function HomeV2() {
   const isMobile = useIsMobile()
   const [tab, setTab] = React.useState('work')
+  const tabsRef = React.useRef(null)
+  const [pinned, setPinned] = React.useState(false)
+
+  // Show the pinned switcher only while the real one is scrolled up past the top of the window.
+  React.useEffect(() => {
+    const el = tabsRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setPinned(!e.isIntersecting && e.boundingClientRect.top < 0))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   // The site-wide page colour (index.css) is pink, and it shows when the page is pulled past its top
   // edge. Match it to the top of the blue page while the home page is open.
@@ -638,11 +655,24 @@ export default function HomeV2() {
     setTab(next)
   }
 
+  // From the pinned switcher, also scroll back to the top of the page.
+  function selectPinnedTab(next) {
+    selectTab(next)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div style={s.page}>
       <img src="home-v2/hero-bg-blue.svg" alt="" aria-hidden="true" style={s.heroBg} />
       <HeroStars />
       <BackgroundSparkles />
+      <div
+        aria-hidden={!pinned}
+        inert={pinned ? undefined : ''}
+        style={{ ...s.floatingTabs, opacity: pinned ? 1 : 0, transform: `translate(-50%, ${pinned ? 0 : -24}px)`, pointerEvents: pinned ? 'auto' : 'none' }}
+      >
+        <GlassTabs value={tab} onSelect={selectPinnedTab} floating />
+      </div>
       <div style={s.content}>
         <header style={{ ...s.topBar, flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center', gap: isMobile ? 8 : 0 }}>
           <span style={s.name}>Lana Hung</span>
@@ -653,7 +683,7 @@ export default function HomeV2() {
           <Hero />
 
           <div style={s.folder}>
-            <GlassTabs value={tab} onSelect={selectTab} />
+            <div ref={tabsRef}><GlassTabs value={tab} onSelect={selectTab} /></div>
             <section role="tabpanel" id={`home-v2-panel-${tab}`} aria-labelledby={`home-v2-tab-${tab}`} style={s.panel}>
               <span aria-hidden="true" style={s.glassSheen} />
               {tab === 'work' ? (
