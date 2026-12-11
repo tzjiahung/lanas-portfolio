@@ -84,14 +84,14 @@ const s = {
     transition: 'background 0.15s, color 0.15s',
   },
   dot: { color: 'rgba(32,44,60,0.3)' },
-  main: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, padding: '0 8px' },
-  // Nav to intro: 8 (top bar) + 48 here. Intro to tabs: 24 (main gap). Figma node 451:1250.
-  hero: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 0 0' },
+  main: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36, padding: '0 8px' },
+  // Nav to intro: 8 (top bar) + 60 here. Intro to tabs: 36 (main gap).
+  hero: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '60px 0 0' },
   intro: { margin: 0, maxWidth: 1576, fontFamily: "'Libertinus Sans', 'Lato', ui-sans-serif, system-ui, sans-serif", fontSize: 24, lineHeight: '32px', fontWeight: 400, letterSpacing: '0em', color: '#004578', textAlign: 'center', textWrap: 'pretty' },
   // Centred pill switcher above a see-through panel (Figma node 453:2457)
-  // 28px under the switcher matches how the 24px gap above it looks: the intro's 32px line height
+  // 40px under the switcher matches how the 36px gap above it looks: the intro's 32px line height
   // adds about 4px of empty space under its last line.
-  folder: { width: '100%', maxWidth: CONTENT_MAX, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 },
+  folder: { width: '100%', maxWidth: CONTENT_MAX, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 },
   // Switcher padding and colours from Figma node 453:2450. The glass look (frosted fill, lit rim,
   // thin side edges, soft lift) follows the iOS tab bar in Figma node 458:3088.
   tabs: {
@@ -230,8 +230,8 @@ function Hero() {
   return (
     <section style={s.hero}>
       <p style={s.intro}>
-        Product designer with 3+ years of experience designing <b>AI, E-commerce, B2B</b>, and <b>Fintech</b> products.<br />
-        Currently studying Human Centered Design &amp; Engineering @ UW in Seattle.
+        Product designer with 3+ years of experience designing and researching <b>AI, E-commerce, B2B</b>, and <b>Fintech</b> products.<br />
+        Currently pursuing a master's in Human Centered Design &amp; Engineering @ UW in Seattle.
       </p>
     </section>
   )

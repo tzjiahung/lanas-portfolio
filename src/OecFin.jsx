@@ -7,6 +7,7 @@ import { useScrollSpy, RailNav, TopBar, CaseFooter, CaseCover, CaseMeta } from '
 
 const SECTIONS = [
   { id: 'overview',   label: 'Overview'    },
+  { id: 'problem',    label: 'Problem', sub: true },
   { id: 'goals',      label: 'Goals'       },
   { id: 'method',     label: 'Methodology' },
   { id: 'literature', label: 'Literature Review', sub: true },
@@ -44,23 +45,37 @@ function Meta() {
 
 function Overview() {
   return (
-    <section id="overview" className="snma-section">
+    <section id="overview" className="snma-section" style={{ paddingBottom: 0 }}>
       <div className="snma-wrap">
         <span className="snma-section-label">Overview</span>
         <h2 className="snma-section-title">
           FitBack is a health &amp; fitness feature inside the Cathay Insurance app
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
-          <b>FitBack</b> is an app function that helps Cathay Insurance users monitor their health and
+          <b>FitBack</b> is an app feature that helps Cathay Insurance users monitor their health and
           fitness performance and encourages them to work out more. Through fitness tasks, users
-          accumulate points to redeem discounts from partner merchants or obtain waivers for policies.
+          accumulate points to redeem discounts from merchants or obtain waivers for policies.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
           Since 2018, Cathay Life Insurance has incorporated this health &amp; fitness feature in its
           insurance app, empowering policyholders not only to purchase insurance, but to actively{' '}
           <b>promote personal well-being and physical fitness.</b>
         </p>
-        <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none' }}>
+      </div>
+    </section>
+  )
+}
+
+// Same layout as the OEC pages' Problem: a sub-section of Overview, closer to it (72px above)
+function Problem() {
+  return (
+    <section id="problem" className="snma-section" style={{ paddingTop: 72 }}>
+      <div className="snma-wrap">
+        <span className="snma-section-label">Problem</span>
+        <h2 className="snma-section-title">
+          Should FitBack add social features?
+        </h2>
+        <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           More and more health &amp; fitness applications are integrating social networking features,
           such as <b>Strava</b> and <b>Nike Run Club.</b> Since FitBack lives inside an insurance app,
           the team wasn't sure whether to follow suit.
@@ -343,6 +358,7 @@ export default function OecFin() {
       <Hero />
       <Meta />
       <Overview />
+      <Problem />
       <Goals />
       <Method />
       <Findings />
