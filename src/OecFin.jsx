@@ -87,7 +87,7 @@ function Problem() {
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none', color: 'var(--snma-fg-soft)' }}>
           This research asked: <b>are social features able to promote health awareness and encourage
-          people to work out more?</b> And if so, <b>how should they be designed for FitBack?</b>
+          people to work out more?</b>
         </p>
       </div>
     </section>
