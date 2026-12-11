@@ -13,7 +13,7 @@ import {
 const CONTENT_MAX = 1200
 const MOBILE_BP = 760
 
-// The home page shows the first four case studies (ShopBack, OEC Finance, OEC Typography and
+// The home page shows the first four case studies (OEC Finance, ShopBack, OEC Typography and
 // Cathay FitBack) in a two-column grid.
 const HOME_WORKS = WORKS.slice(0, 4)
 
