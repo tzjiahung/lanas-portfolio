@@ -77,7 +77,7 @@ export function RailNav({ sections, active }) {
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M12 7H2M6 3L2 7L6 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        All Projects
+        All Work
       </a>
       <div className="snma-rail-list">
         {sections.map(s => (
