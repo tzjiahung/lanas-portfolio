@@ -23,7 +23,8 @@ export function useScrollSpy(sections) {
       let current = sections[0]?.id
       for (const s of sections) {
         const el = document.getElementById(s.id)
-        if (el && el.offsetTop <= y) current = s.id
+        // Measured from the page top, so items nested inside a section (FitBack's methods) work too
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = s.id
       }
       // A short last section (Reflection) can never scroll up to the top line, so the page
       // bottoms out with the section before it still active. At the bottom, the last section wins.

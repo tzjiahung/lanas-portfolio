@@ -6,6 +6,9 @@ const SECTIONS = [
   { id: 'overview',    label: 'Overview'    },
   { id: 'hypotheses',  label: 'Hypotheses'  },
   { id: 'method',      label: 'Methodology' },
+  { id: 'interviews',  label: 'User Interview', sub: true },
+  { id: 'survey',      label: 'Survey', sub: true },
+  { id: 'timeline',    label: 'Research Timeline', sub: true },
   { id: 'recommendations', label: 'Recommendations' },
   { id: 'impact',      label: 'Impact'      },
   { id: 'reflection',  label: 'Reflection'  },
@@ -232,9 +235,9 @@ function Method() {
           the experience; the survey confirmed which barriers were widespread.
         </p>
 
-        <div className="snma-method-block">
+        <div id="interviews" className="snma-method-block">
           <h3>
-            User interviews{' '}
+            User interview{' '}
             <span className="snma-method-scope">(U.S. only)</span>
           </h3>
           <p>
@@ -252,9 +255,9 @@ function Method() {
           </div>
         </div>
 
-        <div className="snma-method-block">
+        <div id="survey" className="snma-method-block">
           <h3>
-            Quantitative survey{' '}
+            Survey{' '}
             <span className="snma-method-scope">(U.S. + DE)</span>
           </h3>
           <p>
@@ -264,8 +267,11 @@ function Method() {
           </p>
         </div>
 
-        <div className="snma-timeline">
-          <h3>Research timeline · 1 month</h3>
+        <div id="timeline" className="snma-method-block" style={{ marginBottom: 0 }}>
+          <h3>
+            Research timeline{' '}
+            <span className="snma-method-scope">(1 month)</span>
+          </h3>
           <div className="snma-timeline-track">
             {TIMELINE.map((step, i) => (
               <div key={i} className={`snma-tl-step${step.active ? ' active' : ''}`}>

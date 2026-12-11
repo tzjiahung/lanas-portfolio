@@ -878,16 +878,36 @@ html:has(.snma-root) body { background: #FFFFFF; }
   --snma-on-acc3:  #1A1A1A;
 }
 
-/* FitBack survey findings — wider image column */
-.survey-findings .snma-impact-card {
-  grid-template-columns: 1fr 1.5fr;
-  column-gap: 40px;
+/* FitBack image frame: a soft mint to sky gradient behind each chart, the FitBack counterpart of
+   the ShopBack pink panels and the OEC blue frames */
+.fitback-frame {
+  background: linear-gradient(90deg, rgba(61, 171, 120, 0.16), rgba(75, 189, 224, 0.16)), #fff;
+  border-radius: var(--snma-radius);
+  padding: clamp(24px, 5vw, 56px);
+  margin-top: 10px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-@media (max-width: 880px) {
-  .survey-findings .snma-impact-card { grid-template-columns: 1fr; }
+/* Fine grain over the gradient: the same noise as the home page's About backdrop, blended with
+   overlay since the frame is light (the OEC frames' plus-lighter grain is made for dark blues) */
+.fitback-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -0.3 1.6 0 0 0 -0.3 1.6 0 0 0 -0.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
 }
-.survey-findings .snma-impact-img {
-  max-width: none;
+.fitback-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 70, 60, 0.12);
 }
 
 /* OEC Compliance palette override — corporate blue · periwinkle · slate */

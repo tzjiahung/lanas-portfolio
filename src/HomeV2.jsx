@@ -239,7 +239,7 @@ function Hero() {
 
 const HOME_TABS = [
   { id: 'work', label: 'Work' },
-  { id: 'article', label: 'Article' },
+  { id: 'article', label: 'Blog' },   // id stays 'article' so GA keeps reporting the tab as article_tab
   { id: 'about', label: 'About' },
 ]
 
@@ -267,7 +267,7 @@ function GlassTabs({ value, onSelect, floating = false }) {
   }, [value])
 
   return (
-    <div role="tablist" aria-label={floating ? 'Work and articles (pinned)' : 'Work and articles'} style={s.tabs}>
+    <div role="tablist" aria-label={floating ? 'Work and blog (pinned)' : 'Work and blog'} style={s.tabs}>
       {thumb && <span aria-hidden="true" style={{ ...s.tabsThumb, width: thumb.w, transform: `translateX(${thumb.x}px)` }} />}
       {HOME_TABS.map(({ id, label }) => {
         const active = id === value
