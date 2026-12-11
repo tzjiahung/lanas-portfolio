@@ -10,6 +10,8 @@ import { TypeMorph, TYPE_MORPH_FRAMES } from './TypeMorph.jsx'
 import { TypoGradient } from './TypoGradient.jsx'
 import { ShippedTimeline, SHIPPED_FRAMES } from './ShippedTimeline.jsx'
 import { ComplianceList, FRAME_W as CL_W, FRAME_H as CL_H } from './ComplianceList.jsx'
+import { FitbackOverview, FITBACK_OVERVIEW_FRAMES, W as FB_W, H as FB_H } from './FitbackOverview.jsx'
+import { FitbackScreen, W as FS_W, H as FS_H } from './FitbackScreens.jsx'
 
 export const RemotionRoot = () => (
   <>
@@ -62,5 +64,10 @@ export const RemotionRoot = () => (
   <Composition id="TypeMorph" component={TypeMorph} durationInFrames={TYPE_MORPH_FRAMES} fps={30} width={1920} height={1080} />
   {/* Same morph, cropped to the page title and Account Information */}
   <Composition id="TypeMorphFocus" component={TypeMorph} defaultProps={{ focus: true }} durationInFrames={TYPE_MORPH_FRAMES} fps={30} width={1920} height={600} />
+  {/* FitBack Overview: Cathay Life + FitBack logos, then the health data rings and the Life Score card */}
+  <Composition id="FitbackOverview" component={FitbackOverview} durationInFrames={FITBACK_OVERVIEW_FRAMES} fps={30} width={FB_W} height={FB_H} />
+  {/* FitBack Problem: the app's home screen and its friends tab, side by side on the page */}
+  <Composition id="FitbackScreenHome" component={FitbackScreen} defaultProps={{ src: 'fitback/screen-home.jpg' }} durationInFrames={1} fps={30} width={FS_W} height={FS_H} />
+  <Composition id="FitbackScreenFriends" component={FitbackScreen} defaultProps={{ src: 'fitback/screen-friends.jpg' }} durationInFrames={1} fps={30} width={FS_W} height={FS_H} />
   </>
 )

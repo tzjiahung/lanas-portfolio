@@ -8,7 +8,7 @@ import { useScrollSpy, RailNav, TopBar, CaseFooter, CaseCover, CaseMeta } from '
 const SECTIONS = [
   { id: 'overview',   label: 'Overview'    },
   { id: 'problem',    label: 'Problem', sub: true },
-  { id: 'goals',      label: 'Goals'       },
+  { id: 'goals',      label: 'Goals', sub: true },
   { id: 'method',     label: 'Methodology' },
   { id: 'literature', label: 'Literature Review', sub: true },
   { id: 'comparative', label: 'Comparative Audit', sub: true },
@@ -61,6 +61,11 @@ function Overview() {
           insurance app, empowering policyholders not only to purchase insurance, but to actively{' '}
           <b>promote personal well-being and physical fitness.</b>
         </p>
+        {/* Cathay Life + FitBack logos, then the health data rings and the Life Score card (Remotion, video/src/FitbackOverview.jsx).
+            Same gradient as the frames on this page, without their grain. */}
+        <div className="fitback-video">
+          <video src="/fitback/overview.mp4" poster="/fitback/overview.jpg" width={1920} height={466} autoPlay loop muted playsInline aria-label="The Cathay Life Insurance logo appears and FitBack's logo joins it; then FitBack's health data rings fill in for steps, exercise heart rate and sleep, and the Life Score card builds its Activity, Body and Stress triangle as the score counts up to 88" />
+        </div>
       </div>
     </section>
   )
@@ -69,21 +74,27 @@ function Overview() {
 // Same layout as the OEC pages' Problem: a sub-section of Overview, closer to it (72px above)
 function Problem() {
   return (
-    <section id="problem" className="snma-section" style={{ paddingTop: 72 }}>
+    <section id="problem" className="snma-section" style={{ paddingTop: 72, paddingBottom: 0 }}>
       <div className="snma-wrap">
         <span className="snma-section-label">Problem</span>
         <h2 className="snma-section-title">
-          Should FitBack add social features?
+          It was unclear whether more social features would help users stay active
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           More and more health &amp; fitness applications are integrating social networking features,
           such as <b>Strava</b> and <b>Nike Run Club.</b> Since FitBack lives inside an insurance app,
-          the team wasn't sure whether to follow suit.
+          the team wasn't sure whether to build more of them.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none', color: 'var(--snma-fg-soft)' }}>
           This research asked: <b>are social features able to promote health awareness and encourage
-          people to work out more?</b> And if so, <b>how should they be designed for FitBack?</b>
+          people to work out more?</b>
         </p>
+        {/* The app's home screen and its friends tab (with the leaderboard), side by side like the OEC Compliance Overview.
+            Made with Remotion (video/src/FitbackScreens.jsx) on the same gradient as this page's frames. */}
+        <div className="oec-overview-media">
+          <img src="/fitback/screen-home.jpg" width={1600} height={900} alt="The FitBack home screen: task points, a Fitbit sync notice, health goals for steps, exercise heart rate and sleep, a Life Score of 85, and ongoing challenges" loading="lazy" />
+          <img src="/fitback/screen-friends.jpg" width={1600} height={900} alt="FitBack's friends tab: an invitation to get healthy with friends, and a leaderboard ranking friends by task points" loading="lazy" />
+        </div>
       </div>
     </section>
   )
@@ -106,7 +117,7 @@ const GOALS = [
 
 function Goals() {
   return (
-    <section id="goals" className="snma-section">
+    <section id="goals" className="snma-section" style={{ paddingTop: 72 }}>
       <div className="snma-wrap">
         <span className="snma-section-label">Goals</span>
         <h2 className="snma-section-title" style={{ marginBottom: 24 }}>What we needed to learn</h2>
