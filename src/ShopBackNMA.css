@@ -902,6 +902,13 @@ html:has(.snma-root) body { background: #FFFFFF; }
   mix-blend-mode: overlay;
   opacity: 0.6;
 }
+/* FitBack Overview video: the frame gradient is drawn into the video itself (no grain) */
+.fitback-video {
+  margin-top: 40px;
+  border-radius: var(--snma-radius);
+  overflow: hidden;
+}
+.fitback-video video { width: 100%; height: auto; display: block; }
 .fitback-frame img {
   width: 100%;
   height: auto;

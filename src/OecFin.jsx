@@ -61,6 +61,11 @@ function Overview() {
           insurance app, empowering policyholders not only to purchase insurance, but to actively{' '}
           <b>promote personal well-being and physical fitness.</b>
         </p>
+        {/* Cathay Life + FitBack logos, then the health data rings and the Life Score card (Remotion, video/src/FitbackOverview.jsx).
+            Same gradient as the frames on this page, without their grain. */}
+        <div className="fitback-video">
+          <video src="/fitback/overview.mp4" poster="/fitback/overview.jpg" width={1920} height={466} autoPlay loop muted playsInline aria-label="The Cathay Life Insurance logo appears and FitBack's logo joins it; then FitBack's health data rings fill in for steps, exercise heart rate and sleep, and the Life Score card builds its Activity, Body and Stress triangle as the score counts up to 88" />
+        </div>
       </div>
     </section>
   )
