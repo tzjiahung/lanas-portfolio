@@ -296,6 +296,19 @@ function AboutCol({ padding, radius, isMobile, headerHeight, gradient, avatarVar
 
 export const WORKS = [
   {
+    id: 'oec-finance',
+    title: 'Designing a Finance Module for a Logistics Company',
+    subtitle: "Built from 0 to 1 for OEC Group's US and China offices.",
+    role: 'UX Design · Shipped',
+    year: '2024',
+    url: '#/oec-fin',
+    desc: 'Led 0-to-1 Compliance module design, including report create, edit, and display states.',
+    cover: 'case-covers/oec-compliance-thumbnail.webp',
+    tags: ['Design', 'Shipped'],
+    tagColor: '#3d6fd8',
+    accent: ['#f6c9b4', '#f8d8b8'],
+  },
+  {
     id: 'shopback-activation',
     title: 'Researching New Market Activation for an E-commerce Platform',
     // Non-breaking spaces give the dots an extra space on each side (HTML collapses plain double spaces).
@@ -308,19 +321,6 @@ export const WORKS = [
     tags: ['Design Research', 'Shipped'],
     tagColor: '#b46fae',
     accent: ['#d8c0dc', '#f0c8d4'],
-  },
-  {
-    id: 'oec-finance',
-    title: 'Designing a Finance Module for a Logistics Company',
-    subtitle: "Built from 0 to 1 for OEC Group's US and China offices.",
-    role: 'UX Design · Shipped',
-    year: '2024',
-    url: '#/oec-fin',
-    desc: 'Led 0-to-1 Compliance module design, including report create, edit, and display states.',
-    cover: 'case-covers/oec-compliance-thumbnail.webp',
-    tags: ['Design', 'Shipped'],
-    tagColor: '#3d6fd8',
-    accent: ['#f6c9b4', '#f8d8b8'],
   },
   {
     id: 'oec-typography',
