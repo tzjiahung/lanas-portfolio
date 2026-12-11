@@ -692,7 +692,14 @@ export default function HomeV2() {
       </div>
       <div style={s.content}>
         <header style={{ ...s.topBar, flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center', gap: isMobile ? 8 : 0 }}>
-          <span style={s.name}>Lana Hung<NameStar /></span>
+          {/* The name takes you back to the Work tab, like a home link */}
+          <button
+            type="button"
+            style={{ ...s.name, background: 'none', border: 'none', padding: 0, margin: 0, fontFamily: 'inherit', cursor: 'pointer', textAlign: 'left' }}
+            onClick={() => { trackClick('home_logo', 'home_header'); if (tab !== 'work') setTab('work') }}
+          >
+            Lana Hung<NameStar />
+          </button>
           <ContactLinks isMobile={isMobile} />
         </header>
 
