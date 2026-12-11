@@ -87,10 +87,10 @@ const s = {
   main: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36, padding: '0 8px' },
   // Nav to intro: 8 (top bar) + 60 here. Intro to tabs: 36 (main gap).
   hero: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '60px 0 0' },
-  intro: { margin: 0, maxWidth: 1576, fontFamily: "'Libertinus Sans', 'Lato', ui-sans-serif, system-ui, sans-serif", fontSize: 24, lineHeight: '32px', fontWeight: 400, letterSpacing: '0em', color: '#004578', textAlign: 'center', textWrap: 'pretty' },
+  intro: { margin: 0, maxWidth: 1576, fontFamily: "'Libertinus Sans', 'Lato', ui-sans-serif, system-ui, sans-serif", fontSize: 24, lineHeight: '36px', fontWeight: 400, letterSpacing: '0em', color: '#004578', textAlign: 'center', textWrap: 'pretty' },
   // Centred pill switcher above a see-through panel (Figma node 453:2457)
-  // 40px under the switcher matches how the 36px gap above it looks: the intro's 32px line height
-  // adds about 4px of empty space under its last line.
+  // 40px under the switcher matches how the 36px gap above it looks: the intro's 36px line height
+  // adds about 6px of empty space under its last line.
   folder: { width: '100%', maxWidth: CONTENT_MAX, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 },
   // Switcher padding and colours from Figma node 453:2450. The glass look (frosted fill, lit rim,
   // thin side edges, soft lift) follows the iOS tab bar in Figma node 458:3088.
@@ -191,7 +191,7 @@ function ContactLinks({ isMobile }) {
 // Sparkles scattered over the background of the first fold only. They scroll away with the page.
 // Positions are percentages of the first screen's height and width, kept mostly toward the edges so they sit behind empty space.
 const BG_SPARKLES = [
-  { size: 42, top: '14%', left: '6%',  delay: 0 },
+  { size: 18, top: 'calc(14% + 44px)', left: 'calc(6% - 20px)', delay: 0 },  // the one left of the summary: 18px, centred where the old 42px one was after its 32px nudge
   { size: 26, top: '34%', left: '13%', delay: 1.2 },
   { size: 34, top: '9%',  left: '88%', delay: 0.6 },
   { size: 22, top: '42%', left: '93%', delay: 1.8 },
@@ -218,6 +218,16 @@ function HeroStars() {
   )
 }
 
+// The hero's top-left star, moved from below the name to just after "Hung". It sits in the
+// name's line so it stays beside it at any screen width.
+function NameStar() {
+  return (
+    <svg aria-hidden="true" width="21" height="21" viewBox="50.251 35.865 20.99 20.99" style={{ display: 'inline-block', marginLeft: 6, verticalAlign: '-2px', position: 'relative', top: 24, opacity: 0.747 }}>
+      <path d="M60.7462 35.8655C63.6849 43.422 63.6849 43.422 71.2414 46.3606C63.6849 49.2993 63.6849 49.2993 60.7462 56.8558C57.8076 49.2993 57.8076 49.2993 50.2511 46.3606C57.8076 43.422 57.8076 43.422 60.7462 35.8655Z" fill="#71AFE5" />
+    </svg>
+  )
+}
+
 function BackgroundSparkles() {
   return (
     <div aria-hidden="true" style={s.sparkleLayer}>
@@ -230,8 +240,15 @@ function Hero() {
   return (
     <section style={s.hero}>
       <p style={s.intro}>
-        Product designer with 3+ years of experience designing and researching <b>AI, E-commerce, B2B</b>, and <b>Fintech</b> products.<br />
-        Currently pursuing a master's in Human Centered Design &amp; Engineering @ UW in Seattle.
+        Product designer with 3+ years of experience designing and researching <b>AI, E-commerce, B2B</b>, and <b>Fintech</b> products.
+        {/* Sparkle just past the end of the first line; a zero-size anchor so it follows the text without moving it */}
+        <span aria-hidden="true" style={{ position: 'relative', display: 'inline-block', width: 0, height: 0 }}>
+          <HeroSparkle size={18} left={66} top={24} delay={0.9} color="#71afe5" glow="rgba(113, 175, 229, 0.55)" />
+        </span>
+        <br />
+        Products served 9+ million monthly users across the US, EU, and APAC.
+        {/* The study line sits a little apart from the two work lines */}
+        <span style={{ display: 'block', marginTop: 12 }}>Currently pursuing a master's in Human Centered Design &amp; Engineering @ UW in Seattle.</span>
       </p>
     </section>
   )
@@ -675,7 +692,7 @@ export default function HomeV2() {
       </div>
       <div style={s.content}>
         <header style={{ ...s.topBar, flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center', gap: isMobile ? 8 : 0 }}>
-          <span style={s.name}>Lana Hung</span>
+          <span style={s.name}>Lana Hung<NameStar /></span>
           <ContactLinks isMobile={isMobile} />
         </header>
 

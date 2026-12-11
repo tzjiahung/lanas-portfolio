@@ -18,7 +18,7 @@ function Hero() {
   return (
     <section className="snma-hero" id="top">
       <div className="snma-wrap">
-        <h1>Mixed-Methods Study to Close New Market Activation Gap in the U.S. &amp; Germany</h1>
+        <h1>Mixed-Methods Study to Close New Market Activation Gap in the US &amp; Germany</h1>
       </div>
     </section>
   )
@@ -58,7 +58,7 @@ function Overview() {
           <p className="snma-section-intro" style={{ marginBottom: 28, maxWidth: 'none' }}>
             Data revealed a critical issue in our newly launched markets, the{' '}
             <b>United States</b> and <b>Germany</b>. While a significant share of users
-            signed up, <b>only about 10% in the U.S. and 20% in Germany activated within
+            signed up, <b>only about 10% in the US and 20% in Germany activated within
             the first seven days</b>, where activation means starting to browse merchant
             stores or completing a first transaction. That's well below our internal
             benchmarks, and short of the <b>30%+</b> target.
@@ -238,7 +238,7 @@ function Method() {
         <div id="interviews" className="snma-method-block">
           <h3>
             User interview{' '}
-            <span className="snma-method-scope">(U.S. only)</span>
+            <span className="snma-method-scope">(US only)</span>
           </h3>
           <p>
             45-minute in-depth sessions to deeply uncover the barriers new-market users were
@@ -258,12 +258,12 @@ function Method() {
         <div id="survey" className="snma-method-block">
           <h3>
             Survey{' '}
-            <span className="snma-method-scope">(U.S. + DE)</span>
+            <span className="snma-method-scope">(US + DE)</span>
           </h3>
           <p>
             A 6-minute survey to validate which difficulties were most critical across a larger
-            user base, and to compare U.S. vs. Germany response patterns. We received 136
-            responses, 29 from the U.S. and 107 from Germany.
+            user base, and to compare US vs. Germany response patterns. We received 136
+            responses, 29 from the US and 107 from Germany.
           </p>
         </div>
 
@@ -304,7 +304,7 @@ function Solution() {
               <h3>7-Step onboarding walkthrough</h3>
               <p>
                 Designed to guide first-time browsing and surface the most relevant merchants for
-                new U.S. users.
+                new US users.
               </p>
             </div>
             <div className="snma-showcase">
@@ -426,13 +426,13 @@ function Impact() {
           Shaped onboarding and rewards for new markets
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 32, maxWidth: 'none' }}>
-          Mixed-methods research guided how new users in the U.S. and Germany are onboarded and rewarded.
+          Mixed-methods research guided how new users in the US and Germany are onboarded and rewarded.
         </p>
         <div className="snma-impact-rows">
           <div className="snma-impact-row">
             <div className="snma-impact-row-text">
               <h3>+9.38% Activation lift</h3>
-              <p>U.S. first-7-day activation rate increased post-launch.</p>
+              <p>US first-7-day activation rate increased post-launch.</p>
             </div>
             <LiftChart />
           </div>
