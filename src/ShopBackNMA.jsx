@@ -52,7 +52,7 @@ function Overview() {
       <div className="snma-wrap">
         <span className="snma-section-label">Overview</span>
         <h2 className="snma-section-title">
-          A cashback platform with a sign-up–to–activation gap
+          ShopBack is a cashback platform with a sign-up–to–activation gap
         </h2>
         <div>
           <p className="snma-section-intro" style={{ marginBottom: 28, maxWidth: 'none' }}>
