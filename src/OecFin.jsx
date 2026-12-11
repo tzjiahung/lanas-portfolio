@@ -8,7 +8,7 @@ import { useScrollSpy, RailNav, TopBar, CaseFooter, CaseCover, CaseMeta } from '
 const SECTIONS = [
   { id: 'overview',   label: 'Overview'    },
   { id: 'problem',    label: 'Problem', sub: true },
-  { id: 'goals',      label: 'Goals'       },
+  { id: 'goals',      label: 'Goals', sub: true },
   { id: 'method',     label: 'Methodology' },
   { id: 'literature', label: 'Literature Review', sub: true },
   { id: 'comparative', label: 'Comparative Audit', sub: true },
@@ -74,7 +74,7 @@ function Overview() {
 // Same layout as the OEC pages' Problem: a sub-section of Overview, closer to it (72px above)
 function Problem() {
   return (
-    <section id="problem" className="snma-section" style={{ paddingTop: 72 }}>
+    <section id="problem" className="snma-section" style={{ paddingTop: 72, paddingBottom: 0 }}>
       <div className="snma-wrap">
         <span className="snma-section-label">Problem</span>
         <h2 className="snma-section-title">
@@ -111,7 +111,7 @@ const GOALS = [
 
 function Goals() {
   return (
-    <section id="goals" className="snma-section">
+    <section id="goals" className="snma-section" style={{ paddingTop: 72 }}>
       <div className="snma-wrap">
         <span className="snma-section-label">Goals</span>
         <h2 className="snma-section-title" style={{ marginBottom: 24 }}>What we needed to learn</h2>
