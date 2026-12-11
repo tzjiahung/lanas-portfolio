@@ -89,6 +89,12 @@ function Problem() {
           This research asked: <b>are social features able to promote health awareness and encourage
           people to work out more?</b>
         </p>
+        {/* The app's home screen and its friends tab (with the leaderboard), side by side like the OEC Compliance Overview.
+            Made with Remotion (video/src/FitbackScreens.jsx) on the same gradient as this page's frames. */}
+        <div className="oec-overview-media">
+          <img src="/fitback/screen-home.jpg" width={1600} height={900} alt="The FitBack home screen: task points, a Fitbit sync notice, health goals for steps, exercise heart rate and sleep, a Life Score of 85, and ongoing challenges" loading="lazy" />
+          <img src="/fitback/screen-friends.jpg" width={1600} height={900} alt="FitBack's friends tab: an invitation to get healthy with friends, and a leaderboard ranking friends by task points" loading="lazy" />
+        </div>
       </div>
     </section>
   )
