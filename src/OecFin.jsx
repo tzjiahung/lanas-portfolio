@@ -22,7 +22,7 @@ function Hero() {
   return (
     <section className="snma-hero" id="top">
       <div className="snma-wrap">
-        <h1>Cathay FitBack Exploratory Research</h1>
+        <h1>Survey Research on Social Impact in a Health &amp; Fitness App</h1>
       </div>
     </section>
   )
@@ -48,7 +48,7 @@ function Overview() {
       <div className="snma-wrap">
         <span className="snma-section-label">Overview</span>
         <h2 className="snma-section-title">
-          A health &amp; fitness feature inside an insurance app
+          FitBack is a health &amp; fitness feature inside the Cathay Insurance app
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           <b>FitBack</b> is an app function that helps Cathay Insurance users monitor their health and
