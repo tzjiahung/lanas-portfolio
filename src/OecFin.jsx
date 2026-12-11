@@ -78,12 +78,12 @@ function Problem() {
       <div className="snma-wrap">
         <span className="snma-section-label">Problem</span>
         <h2 className="snma-section-title">
-          Should FitBack add social features?
+          It was unclear whether more social features would help users stay active
         </h2>
         <p className="snma-section-intro" style={{ marginBottom: 0, maxWidth: 'none' }}>
           More and more health &amp; fitness applications are integrating social networking features,
           such as <b>Strava</b> and <b>Nike Run Club.</b> Since FitBack lives inside an insurance app,
-          the team wasn't sure whether to follow suit.
+          the team wasn't sure whether to build more of them.
         </p>
         <p className="snma-section-intro" style={{ marginTop: 16, marginBottom: 0, maxWidth: 'none', color: 'var(--snma-fg-soft)' }}>
           This research asked: <b>are social features able to promote health awareness and encourage
