@@ -70,7 +70,11 @@ html:has(.snma-root) body { background: #FFFFFF; }
   flex-direction: column;
   gap: 4px;
   align-items: flex-start;
+  transition: opacity 0.2s, visibility 0.2s;
 }
+
+/* Faded out while the footer is behind it */
+.snma-rail.hidden { opacity: 0; visibility: hidden; }
 
 .snma-rail-back {
   display: inline-flex;
@@ -835,37 +839,6 @@ html:has(.snma-root) body { background: #FFFFFF; }
 .snma-section.snma-section-end { padding-bottom: clamp(96px, 12vw, 160px); }
 .snma-root h2.snma-reflection-title { margin-bottom: 24px; }
 .snma-goal-list.snma-reflection-list { margin-bottom: 0; }
-
-/* ---- Footer ---- */
-.snma-footer {
-  background: var(--snma-bg);
-}
-
-.snma-footer-inner {
-  padding: 24px 23px;
-  display: flex;
-  justify-content: center;
-  font-family: var(--snma-font);
-}
-
-.snma-footer-changelog {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.snma-footer-clabel {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0em;
-  color: rgba(58, 46, 58, 0.45);
-}
-
-.snma-footer-changelog > span:last-child {
-  font-size: 12px;
-  letter-spacing: 0em;
-  color: rgba(58, 46, 58, 0.7);
-}
 
 /* FitBack (OecFin) palette override — teal-green · sky-blue · amber */
 .oecfin-root {

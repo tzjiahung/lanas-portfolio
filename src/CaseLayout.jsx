@@ -1,6 +1,7 @@
 // Shared layout primitives for all case study pages
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { trackClick } from './analytics.js'
+import Footer, { tabHash } from './Footer.jsx'
 
 export const CONTACT_LINKS = [
   { label: 'Resume',   href: 'https://drive.google.com/file/d/11qNajkcb8YeLHNBtIWcNRtafqfvkVFt8/view?usp=sharing' },
@@ -66,9 +67,26 @@ export function CaseMeta({ children }) {
 
 export function RailNav({ sections, active }) {
   // The active section is shown by its darker label. Sections with `sub: true` are indented.
+  // The rail is fixed to the window, so it fades out when the footer scrolls up to it.
+  const railRef = useRef(null)
+  const [overFooter, setOverFooter] = useState(false)
+  useEffect(() => {
+    function sync() {
+      const footer = document.querySelector('.snma-root > footer')
+      if (!footer || !railRef.current) return
+      setOverFooter(footer.getBoundingClientRect().top < railRef.current.getBoundingClientRect().bottom)
+    }
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    sync()
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
+  }, [])
 
   return (
-    <nav className="snma-rail" aria-label="Page sections">
+    <nav ref={railRef} className={`snma-rail${overFooter ? ' hidden' : ''}`} aria-label="Page sections">
       <a
         href="/"
         className="snma-rail-back"
@@ -116,17 +134,9 @@ export function TopBar({ sections }) {
   )
 }
 
+// Work, Blog and About open the home page on that tab
 export function CaseFooter() {
-  return (
-    <footer className="snma-footer">
-      <div className="snma-footer-inner">
-        <div className="snma-footer-changelog">
-          <span className="snma-footer-clabel">CHANGELOG</span>
-          <span>{__BUILD_TIME__}</span>
-        </div>
-      </div>
-    </footer>
-  )
+  return <Footer section="case_footer" onSelectPage={(id) => { window.location.hash = tabHash(id) }} />
 }
 
 export function ImgPlaceholder({ label, height = 240, style }) {
