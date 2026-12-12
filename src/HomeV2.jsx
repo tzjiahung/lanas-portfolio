@@ -4,14 +4,14 @@ import { trackClick } from './analytics.js'
 import { HERO_STARS } from './heroStars.js'
 import {
   ArrowOut, HeroSparkle, CaseStudy,
-  WORKS, ARTICLES, articleStyles, CONTACT_LINKS, CHANGELOG_STAMP,
+  WORKS, ARTICLES, articleStyles, CONTACT_LINKS,
 } from './Portfolio.jsx'
+import Footer, { HOME_TABS, tabHash, useIsMobile } from './Footer.jsx'
 
 // New home page, built from Figma "home-page-v5" (node 263:6479).
 // This is the home page. The previous home page (Portfolio.jsx) is kept at #/home-v1, unlinked.
 
 const CONTENT_MAX = 1200
-const MOBILE_BP = 760
 
 // The home page shows the first four case studies (OEC Finance, ShopBack, OEC Typography and
 // Cathay FitBack) in a two-column grid.
@@ -150,20 +150,6 @@ const s = {
     transition: 'opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.1, 0.5, 1)',
   },
   workGrid: { display: 'grid', gap: 24 },
-  footer: { width: '100%', display: 'flex', justifyContent: 'center', padding: '24px' },
-  changelog: { display: 'flex', alignItems: 'center', gap: 10 },
-  changelogLabel: { fontSize: 10, fontWeight: 600, letterSpacing: '0em', color: 'rgba(32,44,60,0.45)' },
-  changelogStamp: { fontSize: 12, letterSpacing: '0em', color: 'rgba(32,44,60,0.7)' },
-}
-
-function useIsMobile() {
-  const [w, setW] = React.useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1440))
-  React.useEffect(() => {
-    const onResize = () => setW(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-  return w < MOBILE_BP
 }
 
 function ContactLinks({ isMobile }) {
@@ -253,12 +239,6 @@ function Hero() {
     </section>
   )
 }
-
-const HOME_TABS = [
-  { id: 'work', label: 'Work' },
-  { id: 'article', label: 'Blog' },   // id stays 'article' so GA keeps reporting the tab as article_tab
-  { id: 'about', label: 'About' },
-]
 
 // Glass segment control. One white pill sits under the selected tab and slides to the next one.
 // `floating` is the copy pinned to the top of the window: it skips the ids so they stay unique on the page.
@@ -644,9 +624,17 @@ function AboutPanel({ isMobile }) {
 
 export default function HomeV2() {
   const isMobile = useIsMobile()
-  const [tab, setTab] = React.useState('work')
+  // The footer on case study pages links here with #/work, #/blog or #/about
+  const [tab, setTab] = React.useState(() => HOME_TABS.find((t) => window.location.hash === tabHash(t.id))?.id || 'work')
   const tabsRef = React.useRef(null)
   const [pinned, setPinned] = React.useState(false)
+
+  // Once that tab is open, drop the hash so the address doesn't go stale when another tab is picked.
+  React.useEffect(() => {
+    if (HOME_TABS.some((t) => window.location.hash === tabHash(t.id))) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }, [])
 
   // Show the pinned switcher only while the real one is scrolled up past the top of the window.
   React.useEffect(() => {
@@ -675,6 +663,12 @@ export default function HomeV2() {
   // From the pinned switcher, also scroll back to the top of the page.
   function selectPinnedTab(next) {
     selectTab(next)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // The footer's page links open the matching tab from the top of the page.
+  function selectFooterPage(next) {
+    setTab(next)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -723,12 +717,7 @@ export default function HomeV2() {
           </div>
         </main>
 
-        <footer style={s.footer}>
-          <div style={s.changelog}>
-            <span style={s.changelogLabel}>CHANGELOG</span>
-            <span style={s.changelogStamp}>{CHANGELOG_STAMP}</span>
-          </div>
-        </footer>
+        <Footer section="home_footer" onSelectPage={selectFooterPage} />
       </div>
     </div>
   )
