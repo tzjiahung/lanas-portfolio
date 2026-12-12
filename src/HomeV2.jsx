@@ -177,11 +177,11 @@ function ContactLinks({ isMobile }) {
 // Sparkles scattered over the background of the first fold only. They scroll away with the page.
 // Positions are percentages of the first screen's height and width, kept mostly toward the edges so they sit behind empty space.
 const BG_SPARKLES = [
-  { size: 18, top: 'calc(14% + 44px)', left: 'calc(6% - 20px)', delay: 0 },  // the one left of the summary: 18px, centred where the old 42px one was after its 32px nudge
-  { size: 26, top: '34%', left: '13%', delay: 1.2 },
+  { size: 18, top: 'calc(14% - 16px)', left: 'calc(6% - 20px)', delay: 0 },  // the one left of the summary: 18px, centred where the old 42px one was after its 32px nudge, then moved up 60px
+  { size: 26, top: 'calc(34% - 60px)', left: '13%', delay: 1.2 },
   { size: 34, top: '9%',  left: '88%', delay: 0.6 },
   { size: 22, top: '42%', left: '93%', delay: 1.8 },
-  { size: 26, top: '62%', left: '3%',  delay: 0.9 },
+  { size: 26, top: 'calc(62% - 60px)', left: '3%',  delay: 0.9 },
   { size: 22, top: '88%', left: '9%',  delay: 1.5 },
 ]
 
@@ -192,10 +192,10 @@ const starFade = (y) => 1 - Math.min(Math.max((y / 959 - 0.2) / 0.8, 0), 1)
 function HeroStars() {
   return (
     <div aria-hidden="true" style={s.heroStars}>
-      {HERO_STARS.map(({ d, fill, opacity, box: [x, y, w, h] }, i) => (
+      {HERO_STARS.map(({ d, fill, opacity, box: [x, y, w, h], dy = 0 }, i) => (
         <svg
           key={i} width={w} height={h} viewBox={`${x} ${y} ${w} ${h}`}
-          style={{ position: 'absolute', left: `calc(${((x + w / 2) / 1920) * 100}% - ${w / 2}px)`, top: y, opacity: opacity * starFade(y + h / 2) }}
+          style={{ position: 'absolute', left: `calc(${((x + w / 2) / 1920) * 100}% - ${w / 2}px)`, top: y + dy, opacity: opacity * starFade(y + h / 2) }}
         >
           <path d={d} fill={fill} />
         </svg>
@@ -204,20 +204,10 @@ function HeroStars() {
   )
 }
 
-// The hero's top-left star, moved from below the name to just after "Hung". It sits in the
-// name's line so it stays beside it at any screen width.
-function NameStar() {
-  return (
-    <svg aria-hidden="true" width="21" height="21" viewBox="50.251 35.865 20.99 20.99" style={{ display: 'inline-block', marginLeft: 6, verticalAlign: '-2px', position: 'relative', top: 24, opacity: 0.747 }}>
-      <path d="M60.7462 35.8655C63.6849 43.422 63.6849 43.422 71.2414 46.3606C63.6849 49.2993 63.6849 49.2993 60.7462 56.8558C57.8076 49.2993 57.8076 49.2993 50.2511 46.3606C57.8076 43.422 57.8076 43.422 60.7462 35.8655Z" fill="#71AFE5" />
-    </svg>
-  )
-}
-
 function BackgroundSparkles() {
   return (
     <div aria-hidden="true" style={s.sparkleLayer}>
-      {BG_SPARKLES.map((p, i) => <HeroSparkle key={i} {...p} color="#71afe5" glow="rgba(113, 175, 229, 0.55)" />)}
+      {BG_SPARKLES.map((p, i) => <HeroSparkle key={i} {...p} color="#82abcc" glow="rgba(130, 171, 204, 0.55)" />)}
     </div>
   )
 }
@@ -229,7 +219,7 @@ function Hero() {
         Product designer with 3+ years of experience designing and researching <b>AI, E-commerce, B2B</b>, and <b>Fintech</b> products.
         {/* Sparkle just past the end of the first line; a zero-size anchor so it follows the text without moving it */}
         <span aria-hidden="true" style={{ position: 'relative', display: 'inline-block', width: 0, height: 0 }}>
-          <HeroSparkle size={18} left={66} top={24} delay={0.9} color="#71afe5" glow="rgba(113, 175, 229, 0.55)" />
+          <HeroSparkle size={18} left={66} top={24} delay={0.9} color="#82abcc" glow="rgba(130, 171, 204, 0.55)" />
         </span>
         <br />
         Products served 9+ million monthly users across the US, EU, and APAC.
@@ -692,7 +682,7 @@ export default function HomeV2() {
             style={{ ...s.name, background: 'none', border: 'none', padding: 0, margin: 0, fontFamily: 'inherit', cursor: 'pointer', textAlign: 'left' }}
             onClick={() => { trackClick('home_logo', 'home_header'); if (tab !== 'work') setTab('work') }}
           >
-            Lana Hung<NameStar />
+            Lana Hung
           </button>
           <ContactLinks isMobile={isMobile} />
         </header>

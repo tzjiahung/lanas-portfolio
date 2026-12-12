@@ -115,7 +115,7 @@ export default function Footer({ section, onSelectPage }) {
         <em>ana</em>
         <span style={s.footerHun}>Hun</span>
         <span style={s.footerG}>g</span>
-        <HeroSparkle size={24} left="calc(100% - 7px)" top="calc(0.144em - 12px)" color="#71afe5" glow="rgba(113, 175, 229, 0.55)" />
+        <HeroSparkle size={24} left="calc(100% - 7px)" top="calc(0.144em - 12px)" color="#82abcc" glow="rgba(130, 171, 204, 0.55)" />
       </div>
     </footer>
   )
