@@ -836,7 +836,8 @@ html:has(.snma-root) body { background: #FFFFFF; }
 .snma-takeaway p { color: var(--snma-fg-soft); font-size: 16px; line-height: 1.55; margin: 0; }
 
 /* ---- Reflection (numbered list, last section before the footer) ---- */
-.snma-section.snma-section-end { padding-bottom: clamp(96px, 12vw, 160px); }
+/* No space of its own: the footer opens with a tall fade, so the gap matches the home page */
+.snma-section.snma-section-end { padding-bottom: 0; }
 .snma-root h2.snma-reflection-title { margin-bottom: 24px; }
 .snma-goal-list.snma-reflection-list { margin-bottom: 0; }
 
