@@ -4,7 +4,7 @@ import { trackClick } from './analytics.js'
 import Footer, { tabHash } from './Footer.jsx'
 
 export const CONTACT_LINKS = [
-  { label: 'Resume',   href: 'https://drive.google.com/file/d/11qNajkcb8YeLHNBtIWcNRtafqfvkVFt8/view?usp=sharing' },
+  { label: 'Resume',   href: 'https://drive.google.com/file/d/1KAWSgGGScLP_oAjSE96dmj0T2ukjnXRF/view?usp=sharing' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tzjia-hung/' },
   { label: 'GitHub',   href: 'https://github.com/tzjiahung' },
   { label: 'Medium',   href: 'https://medium.com/@lanahung' },
