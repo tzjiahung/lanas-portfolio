@@ -18,7 +18,7 @@ export const tabHash = (id) => `#/${HOME_TABS.find((t) => t.id === id).label.toL
 const s = {
   // Footer, from Figma node 578:4081: links bottom left, the big name filling the rest of the row.
   footer: {
-    width: '100%', minHeight: 480, padding: '0 56px 38px 44px', overflow: 'hidden',
+    width: '100%', padding: '0 56px 38px 44px', overflow: 'hidden',
     display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
     fontFamily: "'Lato', ui-sans-serif, system-ui, -apple-system, sans-serif",
     background: 'linear-gradient(0deg, #e3f2ff 0%, #ffffff 100%)',
@@ -78,10 +78,11 @@ const dimOnHover = {
 }
 
 // `section` is the name clicks are reported under in GA. `onSelectPage` opens one of the home page tabs.
-export default function Footer({ section, onSelectPage }) {
+// `minHeight` is the desktop height; phones fit the content.
+export default function Footer({ section, onSelectPage, minHeight = 360 }) {
   const isMobile = useIsMobile()
   return (
-    <footer style={{ ...s.footer, ...(isMobile ? s.footerMobile : null) }}>
+    <footer style={{ ...s.footer, minHeight, ...(isMobile ? s.footerMobile : null) }}>
       <div style={s.footerNav}>
         <nav aria-label="Pages" style={s.footerGroup}>
           <p style={s.footerLabel}>Pages</p>
