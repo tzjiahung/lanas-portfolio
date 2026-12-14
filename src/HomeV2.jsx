@@ -84,14 +84,14 @@ const s = {
     transition: 'background 0.15s, color 0.15s',
   },
   dot: { color: 'rgba(32,44,60,0.3)' },
-  main: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36, padding: '0 8px' },
-  // Nav to intro: 8 (top bar) + 60 here. Intro to tabs: 36 (main gap).
+  main: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40, padding: '0 8px' },
+  // Nav to intro: 8 (top bar) + 60 here. Intro to tabs: 40 (main gap).
   hero: { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '60px 0 0' },
   intro: { margin: 0, maxWidth: 1576, fontFamily: "'Libertinus Sans', 'Lato', ui-sans-serif, system-ui, sans-serif", fontSize: 24, lineHeight: '36px', fontWeight: 400, letterSpacing: '0em', color: '#004578', textAlign: 'center', textWrap: 'pretty' },
   // Centred pill switcher above a see-through panel (Figma node 453:2457)
-  // 40px under the switcher matches how the 36px gap above it looks: the intro's 36px line height
+  // 44px under the switcher matches how the 40px gap above it looks: the intro's 36px line height
   // adds about 6px of empty space under its last line.
-  folder: { width: '100%', maxWidth: CONTENT_MAX, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 },
+  folder: { width: '100%', maxWidth: CONTENT_MAX, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44 },
   // Switcher padding and colours from Figma node 453:2450. The glass look (frosted fill, lit rim,
   // thin side edges, soft lift) follows the iOS tab bar in Figma node 458:3088.
   tabs: {
