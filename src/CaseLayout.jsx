@@ -136,7 +136,7 @@ export function TopBar({ sections }) {
 
 // Work, Blog and About open the home page on that tab
 export function CaseFooter() {
-  return <Footer section="case_footer" onSelectPage={(id) => { window.location.hash = tabHash(id) }} />
+  return <Footer section="case_footer" minHeight={400} onSelectPage={(id) => { window.location.hash = tabHash(id) }} />
 }
 
 export function ImgPlaceholder({ label, height = 240, style }) {
