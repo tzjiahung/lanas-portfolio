@@ -19,7 +19,9 @@ const HOME_WORKS = WORKS.slice(0, 4)
 
 // The new page's resume link (the original home page keeps its own).
 const RESUME_URL = 'https://drive.google.com/file/d/1KAWSgGGScLP_oAjSE96dmj0T2ukjnXRF/view?usp=sharing'
-const HOME_LINKS = CONTACT_LINKS.map((l) => (l.label === 'Resume' ? { ...l, href: RESUME_URL } : l))
+const HOME_LINKS = ['LinkedIn', 'GitHub', 'Medium', 'Resume', 'Email']
+  .map((label) => CONTACT_LINKS.find((l) => l.label === label))
+  .map((l) => (l.label === 'Resume' ? { ...l, href: RESUME_URL } : l))
 
 // Article thumbnails, taken from each post's lead image on Medium (keyed by the post's ID at the end of its URL).
 // Posts without an entry show a soft placeholder.
