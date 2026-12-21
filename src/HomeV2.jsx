@@ -337,7 +337,7 @@ const ABOUT_GROUPS = [
     ],
   },
   {
-    label: 'Lana Loves Designing and Researching',
+    label: 'Lana Loves Design and Research',
     items: [
       { src: 'shopback-membership.jpg', title: 'E-Commerce Products', meta: '2026 @ ShopBack' },
       { src: 'shopback-ai-research.jpg', title: 'AI Research Agents', meta: '2024 - 2026 @ ShopBack' },
